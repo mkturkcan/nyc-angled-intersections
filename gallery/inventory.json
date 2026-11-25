@@ -1,0 +1,180 @@
+{
+ "units": 14534,
+ "intersections": 8590,
+ "read": 14534,
+ "status": {
+  "negative": 12684,
+  "confirmed": 1551,
+  "refuted": 294,
+  "split": 5
+ },
+ "treated_mouths": 1551,
+ "treated_intersections": 1245,
+ "by_kind": {
+  "C": 643,
+  "I": 408,
+  "H": 406,
+  "P": 72,
+  "X": 22
+ },
+ "by_material": {
+  "built": 1073,
+  "paint": 478
+ },
+ "takes_turn": {
+  "Y": 989,
+  "N": 320,
+  "?": 242
+ },
+ "by_side": {
+  "middle": 583,
+  "sharp": 472,
+  "blunt": 353,
+  "both": 111,
+  "across": 32
+ },
+ "by_share": {
+  "2": 717,
+  "1": 651,
+  "3": 153,
+  "4": 23,
+  "0": 7
+ },
+ "by_borough": {
+  "Queens": 455,
+  "Brooklyn": 407,
+  "Bronx": 395,
+  "Manhattan": 157,
+  "Staten Island": 137
+ },
+ "by_hand": {
+  "R": 890,
+  "L": 661
+ },
+ "by_first_flight": {
+  "0": 145,
+  "2008": 67,
+  "2010": 178,
+  "2012": 126,
+  "2014": 158,
+  "2016": 129,
+  "2018": 135,
+  "2020": 168,
+  "2022": 332,
+  "2024": 113
+ },
+ "by_date_source": {
+  "flights, automatic and reader agree": 344,
+  "flights, one reader": 339,
+  "map captures": 248,
+  "flights, reader, inside the map interval": 170,
+  "flights, automatic, inside the map interval": 161,
+  "not dated": 145,
+  "flights, automatic": 144
+ },
+ "by_stratum": {
+  "flagged": {
+   "units": 4373,
+   "read": 4373,
+   "treated": 1195
+  },
+  "sample": {
+   "units": 801,
+   "read": 801,
+   "treated": 27
+  },
+  "rest": {
+   "units": 9360,
+   "read": 9360,
+   "treated": 329
+  }
+ },
+ "with_turn_calming_record": 48,
+ "with_project_record": 980,
+ "with_pedestrian_space_record": 408,
+ "with_map_loss": 868,
+ "turn_treated": {
+  "mouths": 989,
+  "intersections": 810,
+  "by_kind": {
+   "C": 587,
+   "I": 213,
+   "H": 113,
+   "P": 54,
+   "X": 22
+  },
+  "by_hand": {
+   "R": 571,
+   "L": 418
+  },
+  "by_first_flight": {
+   "0": 73,
+   "2008": 52,
+   "2010": 114,
+   "2012": 72,
+   "2014": 109,
+   "2016": 87,
+   "2018": 88,
+   "2020": 105,
+   "2022": 219,
+   "2024": 70
+  }
+ },
+ "misses": {
+  "random_first_negatives_read_again": 300,
+  "of_them_treated": 11,
+  "rate": 0.03666666666666667,
+  "negatives_read_once_first_tranche": 4272,
+  "expected_missed_first_tranche": 157,
+  "negatives_read_once_second_tranche": 7609
+ },
+ "reading": {
+  "units_read": 14534,
+  "readings": 17806,
+  "status": {
+   "negative": 12684,
+   "confirmed": 1551,
+   "refuted": 294,
+   "split": 5
+  },
+  "status_by_stratum": {
+   "flagged": {
+    "negative": 3071,
+    "confirmed": 1195,
+    "refuted": 103,
+    "split": 4
+   },
+   "rest": {
+    "negative": 8853,
+    "confirmed": 329,
+    "refuted": 178
+   },
+   "sample": {
+    "negative": 760,
+    "confirmed": 27,
+    "refuted": 13,
+    "split": 1
+   }
+  },
+  "kind_confirmed": {
+   "C": 643,
+   "I": 408,
+   "H": 406,
+   "P": 72,
+   "X": 22
+  },
+  "turn_confirmed": {
+   "Y": 989,
+   "N": 320,
+   "?": 242
+  },
+  "to_read_again": 5,
+  "agreement_1_2": {
+   "units": 2628,
+   "second_positive_given_first_positive": 0.7217235188509874,
+   "second_positive_given_first_negative": 0.16091954022988506,
+   "same_kind_given_both_positive": 0.8507462686567164,
+   "kappa_positive": 0.5243957632381266
+  }
+ }
+}
