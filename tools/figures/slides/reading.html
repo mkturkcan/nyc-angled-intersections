@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Aerial annotation protocol</title>
+<title>Aerial annotation pipeline</title>
 <link rel="stylesheet" href="style.css">
 <script src="theme.js"></script>
 <style>
@@ -17,7 +17,7 @@
 </head>
 <body data-size="1200xauto" data-format="png">
 <div class="slide">
-  <h1>Aerial annotation protocol; city records never determine labels</h1>
+  <h1>Aerial orthoimagery annotation and temporal dating pipeline</h1>
   <div class="steps">
     <div class="step">
       <div class="head"><span class="step-n">1</span><span class="t">Imagery</span></div>
@@ -26,17 +26,17 @@
     </div>
     <div class="step">
       <div class="head"><span class="step-n">2</span><span class="t">Independent review</span></div>
-      <p class="v">All throats reviewed once; positives, base-map losses, and 300 random negatives re-evaluated. A third reviewer settles disagreements.</p>
+      <p class="v">All throats reviewed once; positives, base-map losses, and 300 random negatives re-evaluated. A third review resolves splits.</p>
       <span class="file">throats.csv</span>
     </div>
     <div class="step">
       <div class="head"><span class="step-n">3</span><span class="t">Classification</span></div>
-      <p class="v">Confirmed as modified when at least two reviewers identify a curb extension, raised island, closed leg, painted area, or hatched markings.</p>
+      <p class="v">Classified as modified when at least two reviewers confirm a curb extension, raised island, closed leg, painted area, or hatching.</p>
       <span class="file">treated_throats.csv</span>
     </div>
     <div class="step">
       <div class="head"><span class="step-n">4</span><span class="t">Temporal dating</span></div>
-      <p class="v">Earliest of 10 surveys (2006–2024) showing the feature, triangulated from automated change detection, strip review, and base maps.</p>
+      <p class="v">Earliest of 10 surveys (<span class="nw">2006–2024</span>) showing the feature, triangulated from automated change detection, strip review, and base maps.</p>
       <span class="file">strips/S&lt;unit&gt;.jpg</span>
     </div>
   </div>

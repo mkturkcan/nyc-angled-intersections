@@ -1,6 +1,6 @@
 <img src="docs/assets/figures/hero.jpg" alt="NYC Angled Intersections: map of New York City showing 1,502 shallow-angle forks scaled by total casualties (killed or injured) from 2021 to 2025" width="100%">
 
-Datasets, documentation, and interactive tools accompanying statistical research on skewed and angled intersections in New York City. The repository provides: (1) an inventory of all 1,502 shallow-angle street forks with linked police crash records (2021–2025); (2) a citywide aerial-imagery inventory of 1,551 obtuse-turn throats modified between 2008 and 2024; and (3) specifications for a painted-island turn normalization design that brings oblique turns close to 90°.
+Datasets, documentation, and interactive viewers accompanying two empirical studies on intersection geometry and road safety in New York City. The repository provides: (1) a citywide inventory of 1,502 shallow-angle street forks linked to police-reported collisions (2021–2025); (2) an aerial-imagery inventory of 1,551 obtuse-turn throats modified between 2008 and 2024; and (3) geometric specifications for a painted-island turn normalization design.
 
 [![Tests](https://github.com/mkturkcan/nyc-angled-intersections/actions/workflows/ci.yml/badge.svg)](https://github.com/mkturkcan/nyc-angled-intersections/actions/workflows/ci.yml)
 [![Dataset](https://img.shields.io/badge/Hugging%20Face-nyc--angled--intersections-FFD21E)](https://huggingface.co/datasets/mehmetkeremturkcan/nyc-angled-intersections)
@@ -10,7 +10,7 @@ Datasets, documentation, and interactive tools accompanying statistical research
 **[Project page](docs/index.html)** &emsp; **[Methodology](docs/method.md)** &emsp; **[Data dictionary](docs/data.md)** &emsp;
 **[Hugging Face dataset](https://huggingface.co/datasets/mehmetkeremturkcan/nyc-angled-intersections)** &emsp; **[Citation](#citation)**
 
-## Quickstart
+## Setup and usage
 
 ```bash
 git clone https://github.com/mkturkcan/nyc-angled-intersections.git && cd nyc-angled-intersections
@@ -19,64 +19,59 @@ hf download mehmetkeremturkcan/nyc-angled-intersections --repo-type dataset \
 python -m http.server 8000     # open http://localhost:8000/docs/
 ```
 
-The fork viewer is fully self-contained and requires no additional download: open [`fork_viewer/nyc_angled_intersections_standalone.html`](fork_viewer/nyc_angled_intersections_standalone.html) directly in a browser. The aerial gallery requires the 345 MB imagery bundle downloaded into `gallery/` by the second command above.
+The fork viewer is self-contained and requires no additional downloads: open [`fork_viewer/nyc_angled_intersections_standalone.html`](fork_viewer/nyc_angled_intersections_standalone.html) locally in a browser. The aerial gallery requires the 345 MB imagery bundle fetched into `gallery/` by the second command above.
 
 ```python
 import pandas as pd
 
-forks = pd.read_csv("data/candidates.csv")              # 1,502 shallow-angle forks and crash counts
+forks = pd.read_csv("data/candidates.csv")              # 1,502 shallow-angle forks with crash counts
 throats = pd.read_csv("gallery/treated_throats.csv")    # 1,551 modified obtuse-turn throats
 built = throats[(throats["material"] == "built") & (throats["takes_turn"] == "Y")]
 ```
 
-## Interactive tools
+## Interactive viewers
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/figures/pages-dark.jpg">
-  <img src="docs/assets/figures/pages.jpg" alt="Side-by-side preview of the interactive fork viewer (filters, city map, and ranked list) and the aerial imagery gallery (paired 2008 and 2024 orthophotos of modified throats)" width="100%">
+  <img src="docs/assets/figures/pages.jpg" alt="Preview of the interactive fork viewer (filters, map, and ranked site list) and the aerial imagery gallery (paired 2008 and 2024 orthophotos of modified throats)" width="100%">
 </picture>
 
-The **fork viewer** is a standalone browser application that maps and ranks all 1,502 forks by casualty or crash count, with filters for road user group, KABCO injury severity, borough, fork configuration, and attribution radius. The **aerial gallery** displays paired 2008 and 2024 orthophotos for each of the 1,551 modified throats; selecting any image opens the 10-survey time series (2006–2024) for that location.
+The **fork viewer** maps and ranks all 1,502 shallow-angle forks by attributed casualties or collisions (2021–2025), with interactive filtering by road user group, KABCO severity, borough, movement class, and attribution radius (30 m, 50 m, or 75 m). The **aerial gallery** displays paired 2008 and 2024 orthophotos for all 1,551 confirmed modified throats; selecting any tile opens the 10-survey imagery strip (2006–2024) for that location.
 
-## Key findings
+## Shallow-angle forks
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/figures/numbers-dark.png">
-  <img src="docs/assets/figures/numbers.png" alt="Summary metrics: 1,502 shallow-angle forks, 14,534 obtuse-turn throats reviewed, 1,551 modified throats, −28% pedestrian left-turn casualties after left-turn treatments, 0% change at modified obtuse corners, and modeled turning speed reduction from 35 to 20 km/h under turn normalization" width="100%">
-</picture>
-
-A *fork* is defined as a three-leg intersection where two branches diverge from or merge into a stem at an angle of 10°–50°. Crash counts reflect police-reported collisions from 2021–2025 attributed within 50 m. In the bottom row, the first two values are empirical before–after estimates from the turn normalization study, while the third is a model-based prediction for the proposed geometric design.
+A *fork* is defined as a three-leg intersection where two differently named branches diverge from or merge into a stem at an angle of 10°–50°, with each branch continuing within 45° of the stem bearing. Screening the NYC Street Centerline network yields 1,502 forks with 2,869 attributed casualties (persons killed or injured) across 6,351 linked collision reports within 50 m over 2021–2025. A subset of 252 forks lies within 50 m of a limited-access highway, ramp, bridge, or tunnel and is excluded from site rankings to avoid grade-separation misattribution.
 
 ## Aerial inventory
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/figures/inventory-dark.png">
-  <img src="docs/assets/figures/inventory.png" alt="Spatial distribution and summary counts of the 1,551 modified obtuse-turn throats by treatment type (643 curb extensions, 408 raised islands, 406 hatched markings, 72 painted areas, 22 closed street legs) and earliest aerial survey year" width="100%">
+  <img src="docs/assets/figures/inventory.png" alt="Spatial and temporal distribution of the 1,551 modified obtuse-turn throats by feature type (643 curb extensions, 408 raised islands, 406 hatched markings, 72 painted areas, 22 closed street legs) and earliest aerial survey year" width="100%">
 </picture>
 
-All 14,534 receiving-leg openings (*throats*) entered via an obtuse turn (intersection angle ≥ 105°) were evaluated by comparing 2008 and 2024 aerial orthoimagery.
+All 14,534 receiving-leg openings (*throats*) entered via an obtuse turn (intersection angle ≥ 105°) across 8,590 intersections were evaluated using paired 2008 and 2024 orthoimagery.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/figures/reading-dark.png">
-  <img src="docs/assets/figures/reading.png" alt="Four-stage annotation and dating workflow: paired orthoimagery with curb overlays, independent multi-reviewer evaluation, consensus classification, and temporal dating across ten biennial aerial surveys (2006–2024)" width="100%">
+  <img src="docs/assets/figures/reading.png" alt="Four-stage annotation and dating pipeline: paired orthoimagery with planimetric curb overlays, independent multi-reviewer evaluation, consensus classification, and temporal dating across ten biennial aerial surveys (2006–2024)" width="100%">
 </picture>
 
-Among the 1,551 confirmed modified throats, 989 constrict the turning path and 571 (37%) are absent from city street-improvement project records. Inter-rater evaluation showed a 72% second-reviewer confirmation rate for initial positives (Cohen's κ = 0.52). A false-negative audit of 300 randomly sampled negative throats identified 11 modified sites (3.7%). Full annotation and dating protocols are documented in [docs/method.md](docs/method.md#aerial-inventory).
+Independent multi-reviewer consensus confirmed 1,551 modified throats across 1,245 intersections, of which 989 constrict the turning path and 571 (37%) do not appear in municipal street-improvement project records. Inter-rater evaluation yielded a 72% second-reviewer confirmation rate for initial positives (Cohen's κ = 0.52), and a random audit of 300 negative throats identified 11 modified sites (3.7% false-negative rate). In the companion before–after evaluation, NYC DOT left-turn calming treatments are associated with a −28% change in left-turn pedestrian casualties relative to the prior year (95% CI: −35% to −19%), whereas existing geometric modifications at obtuse-turn throats show no statistically significant change (0%; 95% CI: −39% to +64%). Full annotation and dating protocols are specified in [docs/method.md](docs/method.md#aerial-inventory).
 
 ## Turn normalization
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/figures/geometry-dark.png">
-  <img src="docs/assets/figures/geometry.png" alt="To-scale plan drawings of a 135-degree left turn: existing configuration (45.5 m fastest-path radius, 35 km/h), normalized one-way design with two painted islands (10.0 m radius, 20 km/h), and normalized two-way design with a hardened centerline (12.6 m radius, 22 km/h)" width="100%">
+  <img src="docs/assets/figures/geometry.png" alt="To-scale plan drawings of a 135-degree left turn on 30 ft approaches: existing geometry (45.5 m fastest-path radius, 35 km/h), normalized one-way design with two painted islands (10.0 m radius, 20 km/h), and normalized two-way design with a hardened centerline (12.6 m radius, 22 km/h)" width="100%">
 </picture>
 
-Two straight-edged painted islands guide passenger vehicles to negotiate an obtuse intersection at an effective angle near 90°, reducing both turning speed and pedestrian crossing distance. Each plan is drawn to scale from geometric optimization over the corresponding street configuration. Design vehicle parameters, island offsets, and the speed–casualty elasticity model are detailed in [docs/method.md](docs/method.md#turn-normalization-design).
+To reduce fastest-path turning speeds at oblique intersections, the turn normalization design places two straight-edged painted islands in the throat so that passenger vehicles negotiate the turn at an effective angle near 90° (with an additional hardened centerline between two-way approaches). For a representative 135° left turn between 30 ft one-way streets, numerical optimization reduces the fastest-path radius from 45.5 m to 10.0 m (modeled speed 35.0 → 20.0 km/h) and crossing distance from 12.9 m to 4.3 m; under the empirically estimated speed elasticity of 0.954 (95% CI: 0.61–1.30), this corresponds to a predicted −41% change in pedestrian casualties (95% CI: −52% to −29%). Design vehicle constants, island offsets, and optimization constraints are detailed in [docs/method.md](docs/method.md#turn-normalization-design).
 
 ## Documentation
 
-| Document | Description |
+| Document | Contents |
 |---|---|
-| [Project page](docs/index.html) | Visual overview, summary tables, and quickstart (viewable locally or via GitHub Pages from `docs/`) |
+| [Project page](docs/index.html) | Formatted overview, figures, and summary tables (viewable locally or via GitHub Pages from `docs/`) |
 | [Methodology](docs/method.md) | Fork screening criteria, crash attribution rules, aerial annotation protocol, and geometric design parameters |
 | [Data dictionary](docs/data.md) | File inventory, column definitions, and reference summary counts |
 
@@ -85,8 +80,8 @@ Two straight-edged painted islands guide passenger vehicles to negotiate an obtu
 
 ```
 nyc-angled-intersections/
-├── fork_viewer/              Standalone browser application for exploring forks and crashes
-├── gallery/                  Aerial gallery and tabular inventory of modified throats
+├── fork_viewer/              Standalone browser viewer for shallow-angle forks and linked crashes
+├── gallery/                  Aerial gallery and tabular inventory of modified obtuse-turn throats
 │   ├── gallery.html
 │   ├── treated_throats.csv   Modified throats table (also provided as GeoJSON)
 │   ├── treated_intersections.csv
@@ -112,7 +107,7 @@ python tools/figures/render.py          # Render light and dark figures into doc
 python tools/pages.py                   # Compile docs/method.html and docs/data.html
 ```
 
-The figure renderer automatically checks for overflowing text and overlapping labels before saving images.
+The renderer checks for text overflow and overlapping labels prior to saving output images.
 
 </details>
 
@@ -122,7 +117,7 @@ The figure renderer automatically checks for overflowing text and overlapping la
 python tools/validate.py
 ```
 
-The validation script depends only on the Python standard library. It verifies row and category counts against `gallery/inventory.json`, checks coordinate and angle bounds, and confirms that all files referenced in the README and documentation pages exist.
+The validation script requires only the Python standard library. It verifies row and category counts against `gallery/inventory.json`, checks coordinate and angle bounds, and confirms that all files referenced in the README and documentation pages exist.
 
 ## License
 
@@ -147,7 +142,7 @@ This research is supported by the Engineering Research Center for Smart Streetsc
 
 @misc{turkcan2026angled,
   author = {Turkcan, Mehmet Kerem},
-  title  = {Slightly Angled: What Makes {New York City}'s 42,378 Intersections Dangerous},
+  title  = {Slightly Angled: What Makes {New York City}'s Intersections Dangerous},
   year   = {2026}
 }
 ```

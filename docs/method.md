@@ -1,6 +1,6 @@
 # Methodology
 
-This document summarizes the data construction and geometric specifications behind the three components of this repository: the shallow-angle fork inventory and linked crash records, the aerial-imagery inventory of modified obtuse-turn throats, and the turn normalization design. Full econometric and statistical models are presented in the accompanying papers; this page provides the operational definitions and parameters needed to interpret the released tables.
+This document specifies the data construction, annotation protocol, and geometric optimization parameters for the released tables and figures. Statistical models and estimation details are given in the accompanying papers.
 
 ## Terminology
 
