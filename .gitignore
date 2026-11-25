@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.ruff_cache/
+runs/
+*.parquet
+!tests/**/*.parquet
+gallery/chips/
+gallery/strips/
+gallery/throats.csv
+.cache/

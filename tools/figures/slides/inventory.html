@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aerial inventory</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+<script src="data.js"></script>
+<script src="map.js"></script>
+<style>
+  .cols { display: grid; grid-template-columns: 500px 1fr; column-gap: 40px; margin-top: 26px; flex: 1; min-height: 0; }
+  .card { height: 100%; }
+  .boro { fill: var(--bg); stroke: var(--border-strong); stroke-width: 0.1; stroke-linejoin: round; }
+  .side { display: flex; flex-direction: column; gap: 26px; justify-content: center; }
+  .bars { display: grid; grid-template-columns: max-content 1fr max-content; column-gap: 14px; row-gap: 11px; align-items: center; }
+  .bars .name { font-size: 15.5px; color: var(--text); white-space: nowrap; display: inline-flex; align-items: center; gap: 9px; }
+  .bars .track { height: 16px; }
+  .bars .fill { height: 100%; border-radius: 0 4px 4px 0; background: var(--c); }
+  .bars .n { font-size: 15.5px; font-weight: 560; font-variant-numeric: tabular-nums; color: var(--text); text-align: right; }
+  .years { display: flex; align-items: flex-end; gap: 7px; height: 120px; }
+  .yr { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 100%; }
+  .yr i { width: 100%; border-radius: 4px 4px 0 0; background: var(--text-3); display: block; }
+  .yr span { font-size: 12.5px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .yr b { font-size: 12.5px; font-weight: 560; color: var(--text-2); font-variant-numeric: tabular-nums; }
+  .sec { font-size: 13px; font-weight: 600; color: var(--text-2); margin-bottom: 12px; }
+</style>
+</head>
+<body data-size="1200x640" data-format="png">
+<div class="slide">
+  <h1>1,551 obtuse corners gained a new feature between 2008 and 2024</h1>
+  <div class="cols">
+    <div class="card"><svg id="map"></svg></div>
+    <div class="side">
+      <div>
+        <p class="sec">Feature</p>
+        <div class="bars" id="bars"></div>
+      </div>
+      <div>
+        <p class="sec">First flight that shows the feature</p>
+        <div class="years" id="years"></div>
+      </div>
+      <p class="cap">Read from the city's orthoimagery by independent readers; a corner counts when two readings report a new feature.</p>
+    </div>
+  </div>
+</div>
+<script>
+  const D = window.DATA, KIND = { C: ["Curb extension", "--g0"], I: ["Raised island", "--g2"], H: ["Hatching", "--g3"], P: ["Painted area", "--g4"], X: ["Closed leg", "--g6"] };
+  cityMap(document.getElementById("map"), { view: [-25, -25.5, 50, 50], points: D.corners.map(c => ({ x: c[0], y: c[1], r: 0.24, fill: cssVar(KIND[c[2]] ? KIND[c[2]][1] : "--g0"), opacity: 0.85 })) });
+  const bars = document.getElementById("bars"), max = Math.max(...Object.values(D.counts.by_kind));
+  for (const k of ["C", "I", "H", "P", "X"]) {
+    const n = D.counts.by_kind[k];
+    bars.insertAdjacentHTML("beforeend", `<span class="name"><i class="sq" style="--c: var(${KIND[k][1]})"></i>${KIND[k][0]}</span><div class="track"><div class="fill" style="--c: var(${KIND[k][1]}); width: ${Math.max(100 * n / max, 1.2)}%"></div></div><span class="n">${n.toLocaleString("en-US")}</span>`);
+  }
+  const years = document.getElementById("years"), y = D.counts.by_first_flight, ymax = Math.max(...Object.values(y));
+  for (const k of Object.keys(y)) years.insertAdjacentHTML("beforeend", `<div class="yr"><b>${y[k]}</b><i style="height: ${Math.max(72 * y[k] / ymax, 2)}px"></i><span>${k}</span></div>`);
+</script>
+</body>
+</html>

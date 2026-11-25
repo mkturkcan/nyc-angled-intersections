@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NYC Angled Intersections</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+<script src="data.js"></script>
+<script src="map.js"></script>
+<style>
+  .slide.bleed { background: #0d1117; }
+  .map { position: absolute; right: -40px; top: -70px; width: 700px; height: 700px; }
+  .boro { fill: #161b22; stroke: #30363d; stroke-width: 0.12; stroke-linejoin: round; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(90deg, #0d1117 0%, rgba(13, 17, 23, 0.92) 34%, rgba(13, 17, 23, 0) 62%); }
+  .text { position: absolute; left: 64px; top: 0; bottom: 0; width: 560px; display: flex; flex-direction: column; justify-content: center; gap: 20px; }
+  .name { font-size: 62px; font-weight: 640; letter-spacing: -0.035em; line-height: 1.02; color: #f0f6fc; }
+  .lede { font-size: 22px; line-height: 1.42; color: #c9d1d9; letter-spacing: -0.006em; max-width: 480px; }
+  .foot { position: absolute; left: 64px; bottom: 26px; font-size: 13.5px; color: rgba(240, 246, 252, 0.62); }
+  .legend { position: absolute; right: 40px; bottom: 26px; display: flex; gap: 18px; font-size: 13px; color: rgba(240, 246, 252, 0.72); }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; }
+</style>
+</head>
+<body data-size="1200x500" data-format="jpg" data-quality="90" data-themes="light">
+<div class="slide bleed">
+  <svg class="map" id="map"></svg>
+  <div class="shade"></div>
+  <div class="text">
+    <p class="name">NYC Angled Intersections</p>
+    <p class="lede">Where New York City's streets meet at a slant: every fork, every reshaped corner, and a design that squares the turn.</p>
+  </div>
+  <p class="foot">1,502 shallow-angle forks, sized by the people killed or injured there from 2021 to 2025.</p>
+  <div class="legend" data-allow-overflow>
+    <span><i class="dot" style="background:#f0883e"></i>Injury</span><span><i class="dot" style="background:#ff7b72"></i>Death</span>
+  </div>
+</div>
+<script>
+  const pts = window.DATA.forks.slice().sort((a, b) => a[3] - b[3] || a[2] - b[2]).map(f => ({
+    x: f[0], y: f[1], r: 0.16 + 0.085 * Math.sqrt(f[2]), fill: f[3] ? "#ff7b72" : "#f0883e", opacity: f[3] ? 0.95 : (f[2] ? 0.72 : 0.28) }));
+  cityMap(document.getElementById("map"), { points: pts, view: [-27, -26, 54, 54] });
+</script>
+</body>
+</html>

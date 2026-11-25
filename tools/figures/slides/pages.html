@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The two pages</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 22px; margin-top: 26px; }
+  .panel { display: flex; flex-direction: column; gap: 14px; }
+  .win { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); box-shadow: 0 1px 2px rgba(31, 35, 40, 0.06), 0 10px 28px rgba(31, 35, 40, 0.08); }
+  .bar { height: 30px; display: flex; align-items: center; gap: 7px; padding: 0 12px; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+  .bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--border-strong); }
+  .bar span { margin-left: 10px; font-family: var(--mono); font-size: 11.5px; color: var(--text-3); }
+  .win img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
+</style>
+</head>
+<body data-size="1200xauto" data-format="jpg" data-quality="90">
+<div class="slide">
+  <h1>Two pages to browse: the forks with their crashes, and the corners before and after</h1>
+  <div class="grid">
+    <div class="panel">
+      <div class="win"><div class="bar"><i></i><i></i><i></i><span>fork_viewer/nyc_angled_intersections_standalone.html</span></div>
+        <img src="../../../docs/assets/img/viewer.jpg" alt=""></div>
+      <div><p class="h3">Fork viewer</p><p class="cap">One self-contained page: 1,502 forks ranked by the people hurt there, filtered by road user, severity, borough and fork type.</p></div>
+    </div>
+    <div class="panel">
+      <div class="win"><div class="bar"><i></i><i></i><i></i><span>gallery/gallery.html</span></div>
+        <img data-src="../../../docs/assets/img/gallery{theme}.jpg" alt=""></div>
+      <div><p class="h3">Aerial gallery</p><p class="cap">Each reshaped corner in an early and a late flight, with the ten flights from 2006 to 2024 one click away.</p></div>
+    </div>
+  </div>
+</div>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const t = document.documentElement.getAttribute("data-theme");
+    document.querySelectorAll("img[data-src]").forEach(im => { im.src = im.getAttribute("data-src").replace("{theme}", t === "dark" ? "-dark" : ""); });
+  });
+</script>
+</body>
+</html>

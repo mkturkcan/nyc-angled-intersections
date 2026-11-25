@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Forks of New York City</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+<script src="data.js"></script>
+<script src="map.js"></script>
+<style>
+  .slide.bleed { background: #0d1117; }
+  .map { position: absolute; right: -40px; top: -70px; width: 700px; height: 700px; }
+  .boro { fill: #161b22; stroke: #30363d; stroke-width: 0.12; stroke-linejoin: round; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(90deg, #0d1117 0%, rgba(13, 17, 23, 0.92) 34%, rgba(13, 17, 23, 0) 62%); }
+  .nums { position: absolute; left: 64px; top: 0; bottom: 0; width: 520px; display: flex; flex-direction: column; justify-content: center; gap: 30px; }
+  .n { font-size: 54px; font-weight: 640; letter-spacing: -0.035em; line-height: 1; color: #f0f6fc; font-variant-numeric: tabular-nums; }
+  .l { font-size: 18px; line-height: 1.4; color: #c9d1d9; margin-top: 8px; }
+  .legend { position: absolute; right: 40px; bottom: 26px; display: flex; gap: 18px; font-size: 13px; color: rgba(240, 246, 252, 0.72); }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; }
+</style>
+</head>
+<body data-size="1200x500" data-format="jpg" data-quality="90" data-themes="light">
+<div class="slide bleed">
+  <svg class="map" id="map"></svg>
+  <div class="shade"></div>
+  <div class="nums">
+    <div><p class="n">1,502</p><p class="l">forks where streets split or merge at 10° to 50°</p></div>
+    <div><p class="n">2,869</p><p class="l">people killed or injured within 50 m of them, 2021 to 2025</p></div>
+    <div><p class="n">1,551</p><p class="l">obtuse corners the city reshaped between 2008 and 2024</p></div>
+  </div>
+  <div class="legend" data-allow-overflow>
+    <span><i class="dot" style="background:#f0883e"></i>Injury</span><span><i class="dot" style="background:#ff7b72"></i>Death</span>
+  </div>
+</div>
+<script>
+  const pts = window.DATA.forks.slice().sort((a, b) => a[3] - b[3] || a[2] - b[2]).map(f => ({
+    x: f[0], y: f[1], r: 0.16 + 0.085 * Math.sqrt(f[2]), fill: f[3] ? "#ff7b72" : "#f0883e", opacity: f[3] ? 0.95 : (f[2] ? 0.72 : 0.28) }));
+  cityMap(document.getElementById("map"), { points: pts, view: [-27, -26, 54, 54] });
+</script>
+</body>
+</html>

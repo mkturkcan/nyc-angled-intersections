@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Squaring the turn</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+<script src="plans.js"></script>
+<script src="plan.js"></script>
+<style>
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 18px; margin-top: 26px; }
+  .panel { display: flex; flex-direction: column; gap: 14px; }
+  .card { aspect-ratio: 54 / 35; background: var(--road); }
+  .facts { display: grid; grid-template-columns: 1fr 1fr 1fr; column-gap: 10px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .panel .cap { min-height: 2.9em; }
+  .facts .v { font-size: 22px; white-space: nowrap; font-weight: 620; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--text); }
+  .facts .k { font-size: 13px; color: var(--text-3); }
+  .keys { display: flex; gap: 22px; margin-top: 22px; flex-wrap: wrap; }
+  .ln { flex: none; width: 22px; height: 0; border-top: 3px solid var(--c); border-radius: 2px; }
+  .ln.dash { border-top: 2px dashed var(--text-3); }
+  .bx { flex: none; width: 16px; height: 12px; border-radius: 3px; background: var(--island); box-shadow: inset 0 0 0 1px var(--accent); }
+</style>
+</head>
+<body data-size="1200xauto" data-format="png">
+<div class="slide">
+  <h1>A slanted corner lets drivers turn fast across the longest crossing. Two painted islands square it.</h1>
+  <div class="grid">
+    <div class="panel">
+      <div class="card"><svg class="plan" id="p0"></svg></div>
+      <div><p class="h3">As built</p><p class="cap">A left turn at 135° between one-way streets of 30 ft.</p></div>
+      <div class="facts">
+        <div><p class="v" id="a0"></p><p class="k">path radius</p></div><div><p class="v" id="b0"></p><p class="k">turning speed</p></div><div><p class="v" id="c0"></p><p class="k">crossing</p></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="card"><svg class="plan" id="p1"></svg></div>
+      <div><p class="h3">Normalized</p><p class="cap">Straight-edged islands set out from the car's turning path.</p></div>
+      <div class="facts">
+        <div><p class="v" id="a1"></p><p class="k">path radius</p></div><div><p class="v" id="b1"></p><p class="k">turning speed</p></div><div><p class="v" id="c1"></p><p class="k">crossing</p></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="card"><svg class="plan" id="p2"></svg></div>
+      <div><p class="h3">Between two-way streets</p><p class="cap">A straight hardened centerline divides the throat.</p></div>
+      <div class="facts">
+        <div><p class="v" id="a2"></p><p class="k">path radius</p></div><div><p class="v" id="b2"></p><p class="k">turning speed</p></div><div><p class="v" id="c2"></p><p class="k">crossing</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="keys">
+    <span class="key"><i class="ln" style="--c: var(--built)"></i>Fastest path as built</span>
+    <span class="key"><i class="ln" style="--c: var(--fast)"></i>Fastest path through the design</span>
+    <span class="key"><i class="ln dash"></i>Path of the design car at its minimum radius</span>
+    <span class="key"><i class="bx"></i>Painted island</span>
+  </div>
+</div>
+<script>
+  const P = window.PLANS, one = P.oneway, two = P.twoway;
+  const v1 = one.view, v2 = two.view;
+  drawPlan(document.getElementById("p0"), "oneway", { built: true });
+  drawPlan(document.getElementById("p1"), "oneway");
+  drawPlan(document.getElementById("p2"), "twoway", { view: [v2[0], v2[1], 54, 33.9] });
+  document.getElementById("p0").setAttribute("viewBox", [v1[0], v1[1] + 0.8, 54, 33.9].join(" "));
+  document.getElementById("p1").setAttribute("viewBox", [v1[0], v1[1] + 0.8, 54, 33.9].join(" "));
+  document.querySelectorAll("svg.plan").forEach(e => e.setAttribute("preserveAspectRatio", "xMidYMid slice"));
+  const set = (i, r, v, c) => { document.getElementById("a" + i).textContent = r + " m"; document.getElementById("b" + i).textContent = v + " km/h"; document.getElementById("c" + i).textContent = c + " m"; };
+  set(0, one.r0.toFixed(1), one.v0.toFixed(0), one.cross0.toFixed(1));
+  set(1, one.r1.toFixed(1), one.v1.toFixed(0), one.cross1.toFixed(1));
+  set(2, two.r1.toFixed(1), two.v1.toFixed(0), two.cross1.toFixed(1));
+</script>
+</body>
+</html>

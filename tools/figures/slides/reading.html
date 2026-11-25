@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How the photographs were read</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+<style>
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 16px; margin-top: 28px; }
+  .step { border: 1px solid var(--border); border-radius: 14px; background: var(--surface); padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 12px; }
+  .head { display: flex; align-items: center; gap: 12px; }
+  .head .t { font-size: 17px; font-weight: 600; letter-spacing: -0.006em; color: var(--text); }
+  .v { font-size: 14.5px; line-height: 1.48; color: var(--text-2); }
+  .file { font-family: var(--mono); font-size: 12.5px; letter-spacing: -0.015em; color: var(--text); background: var(--bg);
+          border: 1px solid var(--border); border-radius: 7px; padding: 5px 9px; width: fit-content; margin-top: auto; }
+</style>
+</head>
+<body data-size="1200xauto" data-format="png">
+<div class="slide">
+  <h1>Every obtuse corner was read on two flights; records never decide a label</h1>
+  <div class="steps">
+    <div class="step">
+      <div class="head"><span class="step-n">1</span><span class="t">Images</span></div>
+      <p class="v">An early flight (2008) and a late one (2024) at 0.11 m per pixel, with the curb lines of the city's 2008 and 2022 base maps drawn over both.</p>
+      <span class="file">chips/U&lt;unit&gt;.jpg</span>
+    </div>
+    <div class="step">
+      <div class="head"><span class="step-n">2</span><span class="t">Readings</span></div>
+      <p class="v">Every corner is read once. A second reader takes every positive, every corner whose roadway shrank, and a random sample of negatives; a third settles disagreements.</p>
+      <span class="file">throats.csv</span>
+    </div>
+    <div class="step">
+      <div class="head"><span class="step-n">3</span><span class="t">Decision</span></div>
+      <p class="v">A corner is reshaped when two readings report a new feature: a curb extension, a raised island, a closed leg, a painted area or hatching.</p>
+      <span class="file">treated_throats.csv</span>
+    </div>
+    <div class="step">
+      <div class="head"><span class="step-n">4</span><span class="t">Dating</span></div>
+      <p class="v">The first of ten flights from 2006 to 2024 that shows the feature, from the change of the pavement, a reader of the strip, and the base map.</p>
+      <span class="file">strips/S&lt;unit&gt;.jpg</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

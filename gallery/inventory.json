@@ -8,7 +8,7 @@
   "refuted": 294,
   "split": 5
  },
- "treated_mouths": 1551,
+ "treated_throats": 1551,
  "treated_intersections": 1245,
  "by_kind": {
   "C": 643,
@@ -28,8 +28,8 @@
  },
  "by_side": {
   "middle": 583,
-  "sharp": 472,
-  "blunt": 353,
+  "acute": 472,
+  "obtuse": 353,
   "both": 111,
   "across": 32
  },
@@ -47,7 +47,7 @@
   "Manhattan": 157,
   "Staten Island": 137
  },
- "by_hand": {
+ "by_turn_direction": {
   "R": 890,
   "L": 661
  },
@@ -94,7 +94,7 @@
  "with_pedestrian_space_record": 408,
  "with_map_loss": 868,
  "turn_treated": {
-  "mouths": 989,
+  "throats": 989,
   "intersections": 810,
   "by_kind": {
    "C": 587,
@@ -103,7 +103,7 @@
    "P": 54,
    "X": 22
   },
-  "by_hand": {
+  "by_turn_direction": {
    "R": 571,
    "L": 418
   },
