@@ -1,4 +1,4 @@
-// StreetNet project page: theme toggle, theme-dependent figures, copy buttons, menu and active section.
+// NYC Angled Intersections project site: theme toggle, theme-aware figures, copy buttons, mobile menu, and scroll spy.
 (function () {
   var root = document.documentElement;
   var media = window.matchMedia("(prefers-color-scheme: dark)");

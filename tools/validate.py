@@ -1,9 +1,9 @@
 #!/usr/bin/env python
-"""Check that the released tables, pages and figures agree with each other.
+"""Validate internal consistency across released tables, documentation pages, and figures.
 
     python tools/validate.py
 
-Uses the standard library only. Exits with status 1 and one line per failed check.
+Uses the Python standard library only. Exits with status 1 and prints one line per failed check.
 """
 from __future__ import annotations
 

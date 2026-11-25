@@ -1,4 +1,4 @@
-// Draws one to-scale plan of window.PLANS into an <svg class="plan">. Frame: metres, mirrored so the turn is a left turn.
+// Render a to-scale plan from window.PLANS into an <svg class="plan"> (units: meters, oriented as a left turn).
 function drawPlan(svg, key, opts) {
   const NS = "http://www.w3.org/2000/svg", P = window.PLANS[key], o = opts || {};
   const v = o.view || P.view;

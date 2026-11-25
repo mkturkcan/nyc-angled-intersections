@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>How the photographs were read</title>
+<title>Aerial annotation protocol</title>
 <link rel="stylesheet" href="style.css">
 <script src="theme.js"></script>
 <style>
@@ -17,26 +17,26 @@
 </head>
 <body data-size="1200xauto" data-format="png">
 <div class="slide">
-  <h1>Every obtuse corner was read on two flights; records never decide a label</h1>
+  <h1>Aerial annotation protocol; city records never determine labels</h1>
   <div class="steps">
     <div class="step">
-      <div class="head"><span class="step-n">1</span><span class="t">Images</span></div>
-      <p class="v">An early flight (2008) and a late one (2024) at 0.11 m per pixel, with the curb lines of the city's 2008 and 2022 base maps drawn over both.</p>
+      <div class="head"><span class="step-n">1</span><span class="t">Imagery</span></div>
+      <p class="v">Paired 2008 and 2024 orthophotos (0.11 m/px) overlaid with 2008 and 2022 planimetric curb lines.</p>
       <span class="file">chips/U&lt;unit&gt;.jpg</span>
     </div>
     <div class="step">
-      <div class="head"><span class="step-n">2</span><span class="t">Readings</span></div>
-      <p class="v">Every corner is read once. A second reader takes every positive, every corner whose roadway shrank, and a random sample of negatives; a third settles disagreements.</p>
+      <div class="head"><span class="step-n">2</span><span class="t">Independent review</span></div>
+      <p class="v">All throats reviewed once; positives, base-map losses, and 300 random negatives re-evaluated. A third reviewer settles disagreements.</p>
       <span class="file">throats.csv</span>
     </div>
     <div class="step">
-      <div class="head"><span class="step-n">3</span><span class="t">Decision</span></div>
-      <p class="v">A corner is reshaped when two readings report a new feature: a curb extension, a raised island, a closed leg, a painted area or hatching.</p>
+      <div class="head"><span class="step-n">3</span><span class="t">Classification</span></div>
+      <p class="v">Confirmed as modified when at least two reviewers identify a curb extension, raised island, closed leg, painted area, or hatched markings.</p>
       <span class="file">treated_throats.csv</span>
     </div>
     <div class="step">
-      <div class="head"><span class="step-n">4</span><span class="t">Dating</span></div>
-      <p class="v">The first of ten flights from 2006 to 2024 that shows the feature, from the change of the pavement, a reader of the strip, and the base map.</p>
+      <div class="head"><span class="step-n">4</span><span class="t">Temporal dating</span></div>
+      <p class="v">Earliest of 10 surveys (2006–2024) showing the feature, triangulated from automated change detection, strip review, and base maps.</p>
       <span class="file">strips/S&lt;unit&gt;.jpg</span>
     </div>
   </div>

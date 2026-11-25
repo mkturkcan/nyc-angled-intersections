@@ -1,19 +1,18 @@
 #!/usr/bin/env python
-"""Render the figure slides of the README and the project page.
+"""Render HTML figure slides for the README and project site using Playwright.
 
-    python tools/figures/render.py                 # all slides
-    python tools/figures/render.py overview map    # some slides
+    python tools/figures/render.py                 # render all slides
+    python tools/figures/render.py hero numbers    # render selected slides
 
-Each slide is an HTML page tools/figures/slides/<name>.html whose <body> gives its CSS size
-(data-size="1200x620", or "1200xauto" for the height of its content), its file format (data-format="png" or "jpg", with data-quality for JPEG) and its
-themes (data-themes, default "light dark"). Headless Chromium renders it at twice the CSS size, once per theme (the
-page reads ?theme=light|dark). Output: docs/assets/figures/<name>.<ext> for the light theme and
-<name>-dark.<ext> for the dark theme. The pages are served over a local HTTP server rooted at the
-repository, so they can load the fonts in docs/assets/fonts.
+Each slide is an HTML file in tools/figures/slides/<name>.html whose <body> attributes
+specify CSS dimensions (data-size="1200x620" or "1200xauto"), output format
+(data-format="png" or "jpg", with optional data-quality), and themes (data-themes, default
+"light dark"). Headless Chromium renders each slide at 2x scale over a local HTTP server
+so bundled fonts in docs/assets/fonts/ load reliably. Output is written to
+docs/assets/figures/<name>.<ext> (light) and <name>-dark.<ext> (dark).
 
-Before saving, the renderer reports text that leaves the slide or its image card and labels that
-overlap each other. Needs playwright with Chromium (pip install playwright; playwright install chromium)
-and Pillow.
+Before saving, the script verifies that no text overflows its slide or card container and
+that no labels overlap. Requires playwright (with Chromium installed) and Pillow.
 """
 from __future__ import annotations
 

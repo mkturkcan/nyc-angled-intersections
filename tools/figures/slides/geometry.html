@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Squaring the turn</title>
+<title>Turn normalization design</title>
 <link rel="stylesheet" href="style.css">
 <script src="theme.js"></script>
 <script src="plans.js"></script>
@@ -23,34 +23,34 @@
 </head>
 <body data-size="1200xauto" data-format="png">
 <div class="slide">
-  <h1>A slanted corner lets drivers turn fast across the longest crossing. Two painted islands square it.</h1>
+  <h1>Turn normalization reduces turning speed and crossing distance at skewed intersections</h1>
   <div class="grid">
     <div class="panel">
       <div class="card"><svg class="plan" id="p0"></svg></div>
-      <div><p class="h3">As built</p><p class="cap">A left turn at 135° between one-way streets of 30 ft.</p></div>
+      <div><p class="h3">Existing geometry</p><p class="cap">135° left turn between 30 ft one-way streets.</p></div>
       <div class="facts">
         <div><p class="v" id="a0"></p><p class="k">path radius</p></div><div><p class="v" id="b0"></p><p class="k">turning speed</p></div><div><p class="v" id="c0"></p><p class="k">crossing</p></div>
       </div>
     </div>
     <div class="panel">
       <div class="card"><svg class="plan" id="p1"></svg></div>
-      <div><p class="h3">Normalized</p><p class="cap">Straight-edged islands set out from the car's turning path.</p></div>
+      <div><p class="h3">Normalized (one-way)</p><p class="cap">Straight-edged painted islands derived from the vehicle swept path.</p></div>
       <div class="facts">
         <div><p class="v" id="a1"></p><p class="k">path radius</p></div><div><p class="v" id="b1"></p><p class="k">turning speed</p></div><div><p class="v" id="c1"></p><p class="k">crossing</p></div>
       </div>
     </div>
     <div class="panel">
       <div class="card"><svg class="plan" id="p2"></svg></div>
-      <div><p class="h3">Between two-way streets</p><p class="cap">A straight hardened centerline divides the throat.</p></div>
+      <div><p class="h3">Normalized (two-way)</p><p class="cap">Paired islands with a straight hardened centerline dividing the throat.</p></div>
       <div class="facts">
         <div><p class="v" id="a2"></p><p class="k">path radius</p></div><div><p class="v" id="b2"></p><p class="k">turning speed</p></div><div><p class="v" id="c2"></p><p class="k">crossing</p></div>
       </div>
     </div>
   </div>
   <div class="keys">
-    <span class="key"><i class="ln" style="--c: var(--built)"></i>Fastest path as built</span>
-    <span class="key"><i class="ln" style="--c: var(--fast)"></i>Fastest path through the design</span>
-    <span class="key"><i class="ln dash"></i>Path of the design car at its minimum radius</span>
+    <span class="key"><i class="ln" style="--c: var(--built)"></i>Existing fastest path</span>
+    <span class="key"><i class="ln" style="--c: var(--fast)"></i>Normalized fastest path</span>
+    <span class="key"><i class="ln dash"></i>Design vehicle minimum-radius path</span>
     <span class="key"><i class="bx"></i>Painted island</span>
   </div>
 </div>

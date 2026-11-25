@@ -1,4 +1,4 @@
-"""The released tables, pages and figures agree with each other."""
+"""Verify consistency across released tables, documentation pages, and figures."""
 import sys
 from pathlib import Path
 

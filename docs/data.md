@@ -1,107 +1,106 @@
-# Data
+# Data dictionary
 
-All tables are CSV with a header row, UTF-8, coordinates in WGS 84. GeoJSON files hold the same rows as points.
+All tabular files are UTF-8 encoded CSVs with header rows and WGS 84 (`EPSG:4326`) coordinates. Corresponding GeoJSON files contain identical attributes encoded as point features.
 
-## Files
+## File inventory
 
-| File | Rows | Contents |
+| File | Rows | Description |
 |---|---:|---|
-| `data/candidates.csv`, `data/candidates.geojson` | 1,502 | One row per fork, with its geometry and crash counts |
-| `data/linked_crashes.csv` | 6,351 | One row per crash report near a fork, with how it was attributed |
-| `data/borough_outlines.geojson` | 5 | Simplified borough outlines for the maps of the figures |
-| `gallery/treated_throats.csv`, `gallery/treated_throats.geojson` | 1,551 | One row per reshaped throat |
-| `gallery/treated_intersections.csv` | 1,245 | Reshaped throats grouped by intersection |
-| `gallery/inventory.json` | | Counts by feature, side, date and borough; reader agreement |
-| `gallery/throats.csv` (Hugging Face) | 14,534 | Every throat: readings, decision, base-map change, records |
-| `gallery/chips/U<unit>.jpg` (Hugging Face) | | Early and late aerial pair of each reshaped throat |
-| `gallery/strips/S<unit>.jpg` (Hugging Face) | | The ten flights of 2006 to 2024 for each reshaped throat |
+| `data/candidates.csv`, `data/candidates.geojson` | 1,502 | Shallow-angle forks with geometry, roadway attributes, and 2021–2025 crash summaries |
+| `data/linked_crashes.csv` | 6,351 | Police-reported crashes linked to candidate forks, with attribution metadata |
+| `data/borough_outlines.geojson` | 5 | Simplified NYC borough boundary polygons used for figure maps |
+| `gallery/treated_throats.csv`, `gallery/treated_throats.geojson` | 1,551 | Confirmed modified obtuse-turn throats (one row per throat) |
+| `gallery/treated_intersections.csv` | 1,245 | Modified throats aggregated by intersection |
+| `gallery/inventory.json` | — | Summary counts by feature type, placement, survey year, and borough; inter-rater reliability statistics |
+| `gallery/throats.csv` (Hugging Face) | 14,534 | Complete universe of obtuse-turn throats with individual reviewer codes, base-map changes, and administrative records |
+| `gallery/chips/U<unit>.jpg` (Hugging Face) | — | Paired early (2008/2010) and late (2024/2022) aerial image chips for each modified throat |
+| `gallery/strips/S<unit>.jpg` (Hugging Face) | — | Ten-survey aerial time series (2006–2024) for each modified throat |
 
-The images and the full reading table (345 MB) are in the Hugging Face dataset
-[mehmetkeremturkcan/nyc-angled-intersections](https://huggingface.co/datasets/mehmetkeremturkcan/nyc-angled-intersections).
+The imagery tiles and complete 14,534-row review table (345 MB total) are hosted on Hugging Face at [mehmetkeremturkcan/nyc-angled-intersections](https://huggingface.co/datasets/mehmetkeremturkcan/nyc-angled-intersections).
 
-## Forks: `data/candidates.csv`
+## Fork inventory: `data/candidates.csv`
 
-| Column | Meaning |
+| Column | Description |
 |---|---|
-| `id` | Fork identifier, `NYC-` and the node of the street network |
-| `name`, `borough`, `lon`, `lat` | Streets of the fork and its position |
-| `angle` | Angle between the two branches, degrees |
-| `degree`, `kind` | Number of legs (3) and the fork class |
-| `direction`, `movement_type` | Whether the recorded directions of travel allow a split, a merge or both |
-| `approach_street`, `approach_lanes_recorded` | Street of the stem and its recorded number of lanes |
-| `speed_limit`, `width_ft`, `lanes` | Posted speed limit (mph), street width (ft) and lanes from the centerline file |
-| `level`, `node_count` | Level code of the centerline file, and the number of network nodes merged into the fork |
-| `grade_separation_review`, `ranking_eligible`, `attribution_status` | Whether a highway, ramp, bridge or tunnel lies within 50 m; such forks are not ranked |
-| `radius_stable` | Whether the fork keeps its burden band at 30, 50 and 75 m |
-| `crashes`, `injury_crashes`, `speeding_crashes` | Crash reports within 50 m, 2021 to 2025; those with an injury; those citing unsafe speed |
-| `injured`, `killed` | People injured and killed |
-| `ped_injured`, `ped_killed`, `cyclist_injured`, `cyclist_killed`, `motorist_injured`, `motorist_killed` | The same by road user |
-| `annual_injury_crashes`, `annual_ci95` | Injury crashes per year and an exact Poisson 95% interval |
-| `band`, `percentile`, `high_threshold_injured` | Burden band among ranked forks of the borough, the percentile, and the threshold of the high band |
-| `has_calming`, `treatment_types` | Entries of city treatment inventories within 40 m |
-| `peer_ids` | Forks of the same type and borough closest in angle, width, lanes and speed limit |
-| `lane_connectivity_verified`, `volume` | Not measured; `False` and empty in every row |
+| `id` | Unique fork identifier (`NYC-` prefix followed by street network node ID) |
+| `name`, `borough`, `lon`, `lat` | Intersecting street names, borough, and WGS 84 coordinates |
+| `angle` | Separation angle between the two branch legs (degrees) |
+| `degree`, `kind` | Leg count (3) and intersection geometry class |
+| `direction`, `movement_type` | Traffic flow configuration inferred from leg travel directions (`Split only`, `Merge only`, or `Both possible`) |
+| `approach_street`, `approach_lanes_recorded` | Stem street name and recorded lane count |
+| `speed_limit`, `width_ft`, `lanes` | Median posted speed limit (mph), roadway width (ft), and lane count from the NYC Street Centerline file |
+| `level`, `node_count` | Centerline grade-level code and number of street network nodes consolidated into the fork |
+| `grade_separation_review`, `ranking_eligible`, `attribution_status` | Proximity indicator for limited-access highways, ramps, bridges, or tunnels within 50 m; flagged forks are excluded from rankings |
+| `radius_stable` | Indicator of whether the fork remains in the same injury-burden band across 30 m, 50 m, and 75 m radii |
+| `crashes`, `injury_crashes`, `speeding_crashes` | Five-year (2021–2025) counts within 50 m: all linked collisions, injury collisions, and collisions citing unsafe speed |
+| `injured`, `killed` | Total persons injured and killed |
+| `ped_injured`, `ped_killed`, `cyclist_injured`, `cyclist_killed`, `motorist_injured`, `motorist_killed` | Persons injured and killed disaggregated by road user category |
+| `annual_injury_crashes`, `annual_ci95` | Mean annual injury crashes and exact Poisson 95% confidence interval |
+| `band`, `percentile`, `high_threshold_injured` | Within-borough injury-burden band among ranked forks, percentile rank, and high-burden threshold |
+| `has_calming`, `treatment_types` | Presence and types of documented city street treatments within 40 m |
+| `peer_ids` | Nearest peer forks of the same movement class and borough matched on angle, width, lane count, and speed limit |
+| `lane_connectivity_verified`, `volume` | Unmeasured placeholder fields (`False` and empty in all rows) |
 
-## Crashes: `data/linked_crashes.csv`
+## Linked crashes: `data/linked_crashes.csv`
 
-The first fifteen columns are those of the NYC Motor Vehicle Collisions crash table. The others:
+The first fifteen columns reproduce the standard NYC Motor Vehicle Collisions crash schema. Additional attribution fields are:
 
-| Column | Meaning |
+| Column | Description |
 |---|---|
-| `candidate_id`, `node_id`, `site_index` | The fork the report lies near |
-| `distance_m` | Distance from the report's coordinates to the fork, meters |
-| `year` | Year of the crash |
-| `attribution_class` | `supported_named_junction`, `supported_road_level_only` or `unresolved` |
-| `attribution_reason` | Why the report received that class |
-| `recorded_pair`, `matched_reference_distance_m`, `matched_reference_level` | The intersection named by the report's streets, its distance and level |
+| `candidate_id`, `node_id`, `site_index` | Linked fork identifier, street network node ID, and internal site index |
+| `distance_m` | Euclidean distance from collision coordinates to the fork node (meters) |
+| `year` | Calendar year of the collision |
+| `attribution_class` | Evidence tier: `supported_named_junction`, `supported_road_level_only`, or `unresolved` |
+| `attribution_reason` | Detailed rule explaining the assigned `attribution_class` |
+| `recorded_pair`, `matched_reference_distance_m`, `matched_reference_level` | Street pair recorded on the police report, distance to its matched network intersection, and grade level |
 
-## Reshaped throats: `gallery/treated_throats.csv`
+## Modified throats: `gallery/treated_throats.csv`
 
-| Column | Meaning |
+| Column | Description |
 |---|---|
-| `unit` | Throat identifier; names the image files `U<unit>.jpg` and `S<unit>.jpg` |
-| `intersection`, `borough`, `lon`, `lat` | Streets of the intersection and the middle of the throat |
-| `a_name`, `b_name` | Approach street and receiving street of the obtuse turn |
-| `turn_direction`, `angle` | Left (L) or right (R) turn, and its intersection angle in degrees |
-| `feature`, `kind` | Curb extension (C), raised island (I), street leg closed (X), painted area (P), hatching (H) |
-| `material` | `built` (C, I, X) or `paint` (P, H) |
-| `side` | Where the feature sits: `obtuse` corner, `acute` corner, `both`, `middle` (detached from the corners), `across` (the whole throat) |
-| `share` | Share of the 2008 opening taken from vehicles: 1 under a quarter, 2 a quarter to a half, 3 over half, 4 all |
-| `takes_turn` | `Y` when the feature takes roadway from the obtuse turn, `N` when the path of the turn is unchanged, `?` when the readers could not tell or disagreed |
-| `first_flight`, `last_flight_before` | The change lies between these two flights; 0 when not dated |
-| `date_source` | Which sources agree on the date |
-| `raised_flight` | First flight in which the feature is visibly built; 0 when paint only or not read |
-| `lost_2008_2022`, `lost_first` | Roadway (m²) that the base map lost at the throat, and the capture that first shows the loss |
-| `opening_2008`, `opening_2022` | Width of the throat on the base map, meters |
-| `readings`, `positive_readings`, `same_kind` | Number of readings, how many found a new feature, and whether they agree on its kind |
-| `stratum` | `flagged` (a record or the base map pointed to the throat), `sample` (random draw of the unflagged), `rest` |
-| `turn_calming_date`, `projects`, `project_first_date`, `project_psa` | City records at the same intersection and turn direction |
-| `iid`, `site_id`, `turn` | Keys into the street network of the papers |
+| `unit` | Unique throat identifier; corresponds to image files `U<unit>.jpg` and `S<unit>.jpg` |
+| `intersection`, `borough`, `lon`, `lat` | Intersecting street names, borough, and throat midpoint coordinates |
+| `a_name`, `b_name` | Approach street and receiving street defining the obtuse turn |
+| `turn_direction`, `angle` | Turn direction (`L` = left, `R` = right) and intersection angle (degrees) |
+| `feature`, `kind` | Feature name and code: curb extension (`C`), raised island (`I`), closed street leg (`X`), painted area (`P`), or hatched markings (`H`) |
+| `material` | Construction category: `built` (`C`, `I`, `X`) or `paint` (`P`, `H`) |
+| `side` | Placement within the throat: `obtuse` corner, `acute` corner, `both`, `middle` (detached from corners), or `across` (full throat width) |
+| `share` | Ordinal share of the 2008 throat opening reclaimed from vehicular traffic: `1` (< 25%), `2` (25%–50%), `3` (> 50%), `4` (100%) |
+| `takes_turn` | Turn-path impact: `Y` (constricts the obtuse turning path), `N` (turning path unchanged), or `?` (unclear or reviewer disagreement) |
+| `first_flight`, `last_flight_before` | Bounding aerial survey years bracketing feature installation (`0` if undated) |
+| `date_source` | Consensus indicator specifying which dating sources agree |
+| `raised_flight` | Earliest aerial survey showing raised construction (`0` if paint-only or unobserved) |
+| `lost_2008_2022`, `lost_first` | Planimetric roadway area lost at the throat (m²) and earliest base-map capture showing the loss |
+| `opening_2008`, `opening_2022` | Planimetric throat width in 2008 and 2022 (meters) |
+| `readings`, `positive_readings`, `same_kind` | Total number of independent reviews, number of positive reviews, and indicator of feature-type consensus |
+| `stratum` | Review priority stratum: `flagged` (administrative record or base-map roadway loss), `sample` (random unflagged sample), or `rest` |
+| `turn_calming_date`, `projects`, `project_first_date`, `project_psa` | Matched NYC DOT turn-calming, Street Improvement Project, and Pedestrian Space Added records for the same intersection and turn direction |
+| `iid`, `site_id`, `turn` | Foreign keys linking to the street network tables in the accompanying papers |
 
-## All throats: `gallery/throats.csv`
+## Complete throat table: `gallery/throats.csv`
 
-The table on Hugging Face has the columns above for all 14,534 throats and, in addition:
+The full 14,534-row table hosted on Hugging Face includes all columns of `treated_throats.csv` plus:
 
-| Column | Meaning |
+| Column | Description |
 |---|---|
-| `status` | `negative`, `confirmed` (two positive readings), `refuted` or `split` |
-| `r1`, `r2`, `r3`, `note1`, `note2`, `note3` | The coded readings and the readers' notes, verbatim; the notes say "blunt" and "sharp" for the obtuse and the acute corner |
-| `before` | Feature already present in the early flight |
-| `lost_2008_2012`, `lost_2012_2016`, `lost_2016_2022`, `gained_2008_2022` | Roadway change on the base map by interval, m² |
-| `narrowed`, `marked`, `plaza`, `psa`, `calmed`, `detected` | Flags from records and the base map that ordered the reading |
-| `automatic_first`, `strip_firsts` | First flight from the computed pavement change and from the strip readers |
+| `status` | Review outcome: `negative`, `confirmed` (≥ 2 positive reviews), `refuted`, or `split` |
+| `r1`, `r2`, `r3`, `note1`, `note2`, `note3` | Verbatim reviewer classification codes and free-text notes (notes use "blunt" and "sharp" to refer to the obtuse and acute corners) |
+| `before` | Feature already present in the baseline (2008/2010) imagery |
+| `lost_2008_2012`, `lost_2012_2016`, `lost_2016_2022`, `gained_2008_2022` | Interval-specific roadway area losses and net gains on the planimetric base map (m²) |
+| `narrowed`, `marked`, `plaza`, `psa`, `calmed`, `detected` | Administrative and geometric screening indicators used to order manual review |
+| `automatic_first`, `strip_firsts` | Earliest survey years estimated from automated surface-change detection and manual 10-survey strip inspection |
 
-## Counts
+## Reference summary counts
 
 | Quantity | Value |
 |---|---:|
-| Forks | 1,502 |
-| Forks ranked (no highway within 50 m) | 1,250 |
-| People killed or injured within 50 m of a fork, 2021 to 2025 | 2,869 |
-| Throats entered by an obtuse turn | 14,534 |
-| Reshaped throats | 1,551 at 1,245 intersections |
-| Built, painted | 1,073, 478 |
-| Take roadway from the turn | 989 at 810 intersections |
-| Leave the path of the turn unchanged, unclear | 320, 242 |
-| On a street improvement project | 980 |
-| In no project record | 571 |
+| Shallow-angle forks | 1,502 |
+| Ranked forks (no highway, ramp, bridge, or tunnel within 50 m) | 1,250 |
+| Persons killed or injured within 50 m of a fork (2021–2025) | 2,869 |
+| Obtuse-turn throats evaluated | 14,534 |
+| Confirmed modified throats | 1,551 (across 1,245 intersections) |
+| Built vs. painted modifications | 1,073 built; 478 painted |
+| Throats constricting the turning path (`takes_turn == "Y"`) | 989 (across 810 intersections) |
+| Turning path unchanged vs. unclear (`N`, `?`) | 320 unchanged; 242 unclear |
+| Matched to a city Street Improvement Project record | 980 |
+| Absent from city Street Improvement Project records | 571 |

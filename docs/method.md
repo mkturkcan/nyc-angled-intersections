@@ -1,161 +1,135 @@
-# Method
+# Methodology
 
-This page describes how the three parts of the repository were produced: the fork screen with its crashes, the
-aerial inventory of reshaped corners, and the turn normalization design shown in the figures. The papers give the
-statistical analysis; this page gives the definitions and constants needed to read the tables.
+This document summarizes the data construction and geometric specifications behind the three components of this repository: the shallow-angle fork inventory and linked crash records, the aerial-imagery inventory of modified obtuse-turn throats, and the turn normalization design. Full econometric and statistical models are presented in the accompanying papers; this page provides the operational definitions and parameters needed to interpret the released tables.
 
-## Terms
+## Terminology
 
-| Term | Meaning |
+| Term | Definition |
 |---|---|
-| Fork | An intersection of three legs in which two branches leave a stem 10° to 50° apart |
-| Leg | One street segment meeting an intersection |
-| Obtuse turn | A turn whose intersection angle, between the approach and the receiving street, is 105° or more |
-| Throat | The opening of a receiving leg, where turning vehicles enter it |
-| Obtuse corner, acute corner | The two corners of a throat; the turning vehicle passes the obtuse corner |
-| Turn normalization | Reshaping a throat so that an obtuse turn is driven as a turn near 90° |
+| Fork | A three-leg intersection where two branches diverge from or merge into a stem at an angle of 10°–50° |
+| Leg | A street segment terminating at an intersection |
+| Obtuse turn | A turning movement whose intersection angle between the approach and receiving legs is ≥ 105° |
+| Throat | The opening of a receiving leg where turning vehicles enter |
+| Obtuse corner, acute corner | The two curb corners flanking a throat; a vehicle executing an obtuse turn passes the obtuse corner |
+| Turn normalization | Geometric modification of a throat so that an obtuse turn is negotiated at an effective angle near 90° |
 
-## Forks
+## Fork identification
 
-Forks are found in the NYC Street Centerline file among built streets open to vehicles.
+Forks are extracted from the NYC Street Centerline dataset, restricted to constructed roadways open to vehicular traffic.
 
-- Street ends within 1 m of each other form an intersection when they are at the same level.
-- The direction of a leg is measured along its first 20 m. Legs less than 8° apart count as one.
-- A fork has three legs: a stem and two branches with different street names. The branches leave the stem 10° to
-  50° apart, and each continues within 45° of the direction of the stem. The stem lies at least 140° from the line
-  halfway between the branches. Intersections with four or more legs are left out.
-- Forks within 25 m of each other that share a street name and a level count as one fork, placed at the sharpest.
-- The fork type (split, merge, or both) comes from the direction of travel recorded for each leg.
+- Street segment endpoints within 1 m of one another at the same grade level are merged into a single intersection node.
+- Leg bearings are computed over the first 20 m from the node; legs separated by less than 8° are consolidated.
+- An intersection qualifies as a fork if it has exactly three legs—one stem and two differently named branches—such that the branches are separated by 10°–50°, each branch continues within 45° of the stem bearing, and the stem lies at least 140° from the bisector of the branches. Intersections with four or more legs are excluded.
+- Candidate forks within 25 m of one another that share a street name and grade level are deduplicated, retaining the sharpest branch angle.
+- Movement class (`split`, `merge`, or `both`) is determined from the recorded one-way or two-way travel directions of each leg.
 
-The screen finds 1,502 forks.
+This screening procedure identifies 1,502 forks citywide.
 
-## Crashes at forks
+## Crash attribution
 
-Crashes are police reports in the NYC Motor Vehicle Collisions tables dated 2021 to 2025.
+Collision records are drawn from the NYC Motor Vehicle Collisions database for the five-year period 2021–2025.
 
-- A report is placed only when it has coordinates inside the city.
-- Each crash is assigned to the nearest intersection of the street network. It is counted at a fork when that
-  intersection is the fork and the crash lies within 30, 50 or 75 m (50 m in the tables of this repository).
-- Two kinds of report are left out because of the streets they name: a report that names an expressway, parkway,
-  highway, bridge or ramp that is not a street of the fork, and a report that names two streets meeting at another
-  intersection within 100 m.
-- People and their injuries come from the person table. Severity follows the KABCO scale.
-- 252 forks lie within 50 m of a highway, ramp, bridge or tunnel. A crash on the highway can be recorded on the
-  street beside or beneath it, so these forks are counted and shown without a rank.
+- Only collision reports with valid coordinates inside New York City boundaries are geocoded.
+- Each collision is assigned to the nearest node in the street network and attributed to a fork if that node is the fork and the collision lies within the specified distance threshold (30 m, 50 m, or 75 m; the released summary tables use 50 m).
+- Two categories of collision reports are excluded based on recorded street names: (1) reports citing a limited-access highway, expressway, parkway, bridge, or ramp that does not belong to the fork; and (2) reports naming two intersecting streets that meet at another intersection within 100 m.
+- Casualty counts and injury severities are joined from the NYC Motor Vehicle Collisions person table and classified on the national KABCO scale.
+- A total of 252 forks lie within 50 m of a highway, ramp, bridge, or tunnel. Because crashes on grade-separated facilities can geocode onto adjacent or underlying surface streets, these forks are reported with crash counts but excluded from rankings.
 
-Counts are numbers of people or crashes over five years. They are not divided by traffic volume.
+Reported counts represent five-year cumulative totals and are not normalized by traffic volume.
 
 ## Aerial inventory
 
-The inventory covers every throat entered by an obtuse turn: 14,534 throats at 8,590 intersections.
+The aerial inventory evaluates every receiving-leg throat entered by an obtuse turn (≥ 105°) in New York City: 14,534 throats across 8,590 intersections.
 
-### Images
+### Imagery preparation
 
-Each throat has an early flight (2008, or 2010 where 2008 is in shadow) and a late flight (2024, or 2022) at 0.11 m
-per pixel, north up, 40 to 70 m across. The roadway edge of the city's 2008 base map is drawn in cyan and that of
-the 2022 base map in magenta, so that a curb moved into the roadway stands out. The letters `B` and `S` on the
-images mark the obtuse and the acute corner, and an inset draws the turn.
+For each throat, a paired image chip compares an early aerial survey (2008, or 2010 where 2008 is obscured by shadow) against a late survey (2024, or 2022) at 0.11 m/pixel resolution, oriented north-up and spanning 40–70 m across. Planimetric curb lines from the city's 2008 base map (cyan) and 2022 base map (magenta) are overlaid on both panels to highlight curb realignments. Labels `B` and `S` mark the obtuse ("blunt") and acute ("sharp") corners, respectively, and a corner inset diagrams the turning movement.
 
-### Readings
+### Review protocol
 
-- Every throat was read once.
-- An independent second reader read every throat that the first reader found changed, every throat where the base
-  map lost roadway, and 300 throats drawn at random from the first reader's negatives.
-- Throats on which the two readings disagreed were read a third time.
+- Every throat was independently reviewed at least once.
+- A second independent reviewer evaluated all throats flagged as positive by the first reviewer, all throats exhibiting roadway area loss in the planimetric base map, and a simple random sample of 300 initial negatives (to estimate the false-negative rate).
+- Disagreements between the first two reviewers were adjudicated by a third independent review.
 
-### Decision
+### Classification rule
 
-A throat is reshaped (`treated` in the tables) when two readings report a new feature. The feature is the code the
-readings agree on. Where they differ, it is the built code when the base map lost at least 8 m² of roadway and
-the painted code otherwise.
+A throat is classified as modified (`treated` in the released tables) if at least two reviews report a new geometric or pavement-marking feature. Feature type is assigned by reviewer consensus; when positive reviews differ on feature class, a built category is assigned if the planimetric base map records at least 8 m² of roadway loss, and a painted category otherwise.
 
 | Code | Feature | Material | Throats |
 |---|---|---|---:|
-| C | Curb extension | built | 643 |
-| I | Raised island | built | 408 |
-| X | Street leg closed | built | 22 |
-| H | Hatching | paint | 406 |
-| P | Painted area | paint | 72 |
+| `C` | Curb extension | Built | 643 |
+| `I` | Raised island | Built | 408 |
+| `X` | Closed street leg | Built | 22 |
+| `H` | Hatched markings | Paint | 406 |
+| `P` | Painted area | Paint | 72 |
 
-### Dating
+### Temporal dating
 
-The first flight that shows the feature comes from three sources: the changed patch turning from asphalt to
-pavement across the ten flights of 2006 to 2024 (computed), a reader of the ten-flight strip, and for built
-features the base-map capture that first draws them. The column `date_source` records which sources agree. 145
-reshaped throats could not be dated.
+The earliest aerial survey displaying each feature is determined from three sources: automated surface-change detection (asphalt-to-pavement/marking transition across the 10 biennial surveys from 2006 to 2024), manual inspection of the 10-survey image strip, and—for built features—the planimetric base-map capture in which the geometry first appears. The `date_source` column records which sources agree. Of the 1,551 modified throats, 145 could not be dated reliably.
 
-### Records
+### Administrative records
 
-City records (turn calming installations, street improvement projects, the Pedestrian Space Added list) decided
-only which throats were read first. They are reported beside the readings and never decide a label.
+Municipal records (NYC DOT turn-calming installations, Street Improvement Projects, and the Pedestrian Space Added dataset) were used solely to prioritize review order. They are included alongside the imagery annotations for comparison and never determine classification labels.
 
-### Agreement and misses
+### Inter-rater agreement and false-negative audit
 
-| Quantity | Value |
+| Metric | Value |
 |---|---:|
-| Throats read by two readers | 2,628 |
-| Throats read by three readers | 644 |
-| First-reader positives confirmed by the second reader | 72% |
-| Agreement on the kind of feature, both positive | 85% |
-| Cohen's kappa, reshaped or not | 0.52 |
-| First-reading negatives read again | 300 |
-| Of them reshaped | 11 (3.7%) |
-| Throats with one positive and one negative reading, unresolved | 5 |
+| Throats evaluated by two reviewers | 2,628 |
+| Throats evaluated by three reviewers | 644 |
+| Second-reviewer confirmation rate (given initial positive) | 72% |
+| Feature-type agreement (given both positive) | 85% |
+| Cohen's κ (modified vs. unmodified) | 0.52 |
+| Random sample of initial negatives re-evaluated | 300 |
+| Confirmed modified in false-negative audit | 11 (3.7%) |
+| Unresolved split decisions (one positive, one negative) | 5 |
 
-Applied to the 4,272 negatives of the first tranche that were read once, the miss rate implies about 157 reshaped
-throats missing from the list.
+Applying the 3.7% audit rate to the 4,272 single-reviewed negatives in the first tranche implies approximately 157 unobserved modified throats.
 
 ## Turn normalization design
 
-The design places two painted islands in the throat, one at each corner, so that a passenger car can drive the
-turn only on a path of small radius. Between two-way streets a hardened centerline divides the throat.
+The turn normalization design installs two painted islands—one at each corner of the receiving throat—to constrain passenger-vehicle turning trajectories to a tight, low-speed radius. Between two-way streets, a straight hardened centerline further separates opposing flows across the throat.
 
-### Design vehicle and speed
+### Design vehicle and speed model
 
-| Quantity | Value | Source |
-|---|---:|---|
+| Parameter | Value | Reference |
+|---|---|---|
 | Design vehicle | AASHTO passenger car (P) | AASHTO Green Book |
-| Width, wheelbase | 2.134 m, 3.353 m | AASHTO Green Book |
+| Vehicle width, wheelbase | 2.134 m, 3.353 m | AASHTO Green Book |
 | Minimum centerline turning radius | 6.40 m | AASHTO Green Book |
-| Offset of the fastest path from curbs and centerlines | 1.5 m | NCHRP Report 672 |
-| Speed on a path of radius R | V = 8.618 R^0.3673 km/h, R in m | NCHRP Report 672, Eq. 6-2 |
+| Fastest-path lateral offset from curbs and centerlines | 1.5 m | NCHRP Report 672 |
+| Speed–radius relation | V = 8.618 R^0.3673 km/h (R in m) | NCHRP Report 672, Eq. 6-2 |
 
-### Islands
+### Island geometry
 
-Each island has straight edges and one curve, so that it can be set out with a tape from the corner.
+Each island consists of straight boundary segments and a single entry arc so that the layout can be marked in the field using tape measurements from the curb corner.
 
-| Element | Dimension |
+| Geometric element | Dimension |
 |---|---:|
-| Entry curve at the obtuse corner, radius | 3.95 m |
-| Edge beside the entering path, offset from the path of the design vehicle | 2.45 m |
-| Edge beside the departing path, offset from the path of the design vehicle | 1.82 m |
-| Roadway between the islands on the tangent | 3.00 m |
-| Roadway between the islands on the curve | 4.27 m |
+| Entry curve radius at obtuse corner | 3.95 m |
+| Offset along entering path (from design vehicle swept path) | 2.45 m |
+| Offset along departing path (from design vehicle swept path) | 1.82 m |
+| Clear throat width on tangent | 3.00 m |
+| Clear throat width on curve | 4.27 m |
 
-### Search
+### Optimization procedure
 
-For each street configuration the normalized angle N is searched from 90° upward in steps of 1° at the largest
-shift of the turning point that the streets allow. For each plan the fastest path is computed numerically: the
-largest radius of an arc, tangent and arc from the approach lane to the receiving lane that stays 1.5 m from every
-curb, island and centerline. The plan with the lowest speed on that path is kept. A plan is rejected when the body
-of the design vehicle comes within its clearance of an island.
+For each street configuration, the target normalized turn angle *N* is searched upward from 90° in 1° increments at the maximum feasible turning-point shift permitted by the curb geometry. For each candidate layout, the fastest path is solved numerically as the maximum-radius arc–tangent–arc trajectory from the approach lane to the receiving lane that maintains a 1.5 m clearance from all curbs, islands, and centerlines. Layouts violating design-vehicle body clearance are discarded, and the feasible design minimizing fastest-path speed is selected.
 
-### Predicted effect
+### Modeled safety effect
 
-The change in pedestrian casualties is predicted from the change in turning speed, (V1 / V0)^0.954, where the
-exponent 0.954 (95% interval 0.61 to 1.30) is estimated from the city's left-turn treatments.
+Expected changes in pedestrian casualties are modeled from the relative speed change as (V₁ / V₀)^0.954, where the speed elasticity 0.954 (95% CI: 0.61 to 1.30) is estimated empirically from NYC DOT left-turn calming treatments.
 
-| Example | N | Fastest path | Turning speed | Crossing | Predicted change |
+| Configuration | Target angle *N* | Fastest-path radius | Turning speed | Crossing distance | Predicted change (95% CI) |
 |---|---:|---:|---:|---:|---:|
-| Left turn at 135°, one-way streets of 30 ft, as built | | 45.5 m | 35.0 km/h | 12.9 m | |
-| The same turn, normalized | 96° | 10.0 m | 20.0 km/h | 4.3 m | −41% (−29 to −52) |
-| Left turn at 135°, two-way streets of 30 ft, as built | | 67.5 m | 40.2 km/h | 12.9 m | |
-| The same turn, normalized | 98° | 12.6 m | 21.9 km/h | 8.9 m | −44% (−31 to −55) |
+| 135° left turn, 30 ft one-way streets (existing) | — | 45.5 m | 35.0 km/h | 12.9 m | — |
+| 135° left turn, 30 ft one-way streets (normalized) | 96° | 10.0 m | 20.0 km/h | 4.3 m | −41% (−52% to −29%) |
+| 135° left turn, 30 ft two-way streets (existing) | — | 67.5 m | 40.2 km/h | 12.9 m | — |
+| 135° left turn, 30 ft two-way streets (normalized) | 98° | 12.6 m | 21.9 km/h | 8.9 m | −44% (−55% to −31%) |
 
-## Sources
+## Data sources
 
-- NYC Street Centerline, NYC Borough Boundaries and the NYC planimetric base map of 2008, 2012, 2016 and 2022.
-- Motor Vehicle Collisions: crashes, persons and vehicles (NYC Open Data).
-- Orthoimagery of 2006 to 2024 (New York State Orthoimagery Program, served by the NYC Office of Technology and
-  Innovation).
-- NYC DOT turn calming locations, street improvement projects and the Pedestrian Space Added list.
+- NYC Street Centerline, NYC Borough Boundaries, and NYC Planimetric Database (2008, 2012, 2016, and 2022 captures).
+- NYC Motor Vehicle Collisions: crashes, persons, and vehicles tables (NYC Open Data).
+- Biennial aerial orthoimagery, 2006–2024 (New York State Orthoimagery Program, distributed by the NYC Office of Technology and Innovation).
+- NYC DOT Turn Calming locations, Street Improvement Projects, and Pedestrian Space Added inventories.

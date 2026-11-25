@@ -1,12 +1,11 @@
 #!/usr/bin/env python
-"""Build the documentation pages of the project page from the Markdown documents.
+"""Compile Markdown documentation into styled HTML pages for the project site.
 
     python tools/pages.py
 
-docs/method.md and docs/data.md stay the reference text; this tool converts each to
-docs/<name>.html in the design of docs/index.html (header, contents sidebar, light and dark themes). It handles the
-Markdown that the documents use: headings, paragraphs, pipe tables with alignment, fenced code, lists, inline code,
-links (links to the other documents point to their pages) and emphasis. Run it after editing a document.
+Converts docs/method.md and docs/data.md into docs/<name>.html matching the layout and
+theme of docs/index.html. Supports headings, paragraphs, aligned pipe tables, fenced code
+blocks, lists, inline code, links, and emphasis. Run after editing either Markdown source.
 """
 from __future__ import annotations
 
@@ -17,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 REPO = "https://github.com/mkturkcan/nyc-angled-intersections"
-PAGES = [("method", "Method"), ("data", "Data")]
+PAGES = [("method", "Methodology"), ("data", "Data")]
 
 
 def slug(text: str) -> str:
@@ -157,7 +156,7 @@ TEMPLATE = """<!doctype html>
     <nav class="links" aria-label="Documentation">{nav}</nav>
     <div class="end">
       {theme_button}
-      <a class="icon-btn" href="{repo}/blob/main/docs/{name}.md" aria-label="This document on GitHub">Markdown</a>
+      <a class="icon-btn" href="{repo}/blob/main/docs/{name}.md" aria-label="View Markdown source on GitHub">Markdown</a>
       <button class="icon-btn menu-btn" id="menu" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
     </div>
   </div>
@@ -178,7 +177,7 @@ TEMPLATE = """<!doctype html>
 </html>
 """
 
-THEME_BUTTON = ('<button class="icon-btn" id="theme" type="button" aria-label="Switch the theme">'
+THEME_BUTTON = ('<button class="icon-btn" id="theme" type="button" aria-label="Toggle color theme">'
                 '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="3.2" fill="none" '
                 'stroke="currentColor" stroke-width="1.5"/><path d="M5.2 2.75h5.6a2.45 2.45 0 0 1 2.45 2.45v5.6z" '
                 'fill="currentColor"/></svg></button>')

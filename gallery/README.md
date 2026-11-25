@@ -1,22 +1,19 @@
-# Aerial inventory of reshaped throats
+# Aerial inventory of modified obtuse-turn throats
 
-Every throat of New York City entered by an obtuse turn where the aerial photographs show a new feature between
-2008 and 2024: a curb extension, a raised island, a closed leg, a painted area or hatching.
+This directory contains the interactive aerial gallery and tabular inventory of all 1,551 receiving-leg throats entered by an obtuse turn (≥ 105°) in New York City where aerial orthoimagery confirms a new geometric or pavement-marking modification between 2008 and 2024 (curb extension, raised island, closed street leg, painted area, or hatched markings).
 
-| File | Contents |
+| File | Description |
 |---|---|
-| `gallery.html` | Every reshaped throat before and after; select a picture for the ten flights of 2006 to 2024 |
-| `treated_throats.csv`, `treated_throats.geojson` | One row per reshaped throat |
-| `treated_intersections.csv` | Reshaped throats grouped by intersection |
-| `inventory.json` | Counts by feature, side, date and borough; reader agreement |
-| `chips/U<unit>.jpg`, `strips/S<unit>.jpg` | The images of the gallery, downloaded from the dataset |
-| `throats.csv` | All 14,534 throats with their readings, downloaded from the dataset |
+| `gallery.html` | Interactive gallery of paired 2008 and 2024 orthophotos; selecting a chip opens the 10-survey time series (2006–2024) |
+| `treated_throats.csv`, `treated_throats.geojson` | Confirmed modified throats (one row per throat) |
+| `treated_intersections.csv` | Modified throats aggregated by intersection |
+| `inventory.json` | Aggregate counts by feature type, placement, survey year, and borough; inter-rater reliability metrics |
+| `chips/U<unit>.jpg`, `strips/S<unit>.jpg` | Paired chips and 10-survey image strips (downloaded separately from Hugging Face) |
+| `throats.csv` | Complete 14,534-throat review table (downloaded separately from Hugging Face) |
 
 ```bash
 hf download mehmetkeremturkcan/nyc-angled-intersections --repo-type dataset \
    --include "gallery/chips/*" "gallery/strips/*" "gallery/throats.csv" --local-dir .
 ```
 
-Run the command from the root of the repository. [docs/data.md](../docs/data.md) describes the columns and
-[docs/method.md](../docs/method.md#aerial-inventory) how the photographs were read. The letters `B` and `S` on the
-images mark the obtuse and the acute corner.
+Run the download command from the repository root. Column definitions are documented in [docs/data.md](../docs/data.md), and the annotation and dating protocols are described in [docs/method.md](../docs/method.md#aerial-inventory). Labels `B` and `S` on the aerial chips indicate the obtuse ("blunt") and acute ("sharp") corners, respectively.

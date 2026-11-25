@@ -1,13 +1,13 @@
 #!/usr/bin/env python
-"""Build the data file of the figure slides from the tables of this repository.
+"""Generate tools/figures/slides/data.js from the repository's CSV and GeoJSON tables.
 
     python tools/figures/build_data.py
 
-Reads data/candidates.csv (forks), gallery/treated_throats.csv and gallery/inventory.json (aerial inventory) and
-data/borough_outlines.geojson, and writes tools/figures/slides/data.js: the borough outlines, the forks and the
-reshaped corners as points of one map frame (an equirectangular projection centred on the city, y down), and the
-counts the slides quote. tools/figures/slides/plans.js, the to-scale plan drawings, is exported from the pipeline of
-the turn normalization paper and is kept as it is.
+Reads data/candidates.csv, gallery/treated_throats.csv, gallery/inventory.json, and
+data/borough_outlines.geojson, projecting borough boundaries, forks, and modified throats
+into a shared local equirectangular coordinate frame (kilometers, y-axis downward) along
+with summary counts used by the figure slides. tools/figures/slides/plans.js contains
+pre-exported to-scale turn normalization plans and is preserved unchanged.
 """
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ KY = 110540.0
 
 
 def xy(lon: float, lat: float) -> tuple[float, float]:
-    """Kilometres east and south of the frame's origin."""
+    """Return coordinates in kilometers east and south of the frame origin."""
     return round((lon - LON0) * KX / 1000.0, 3), round(-(lat - LAT0) * KY / 1000.0, 3)
 
 

@@ -27,24 +27,24 @@
 </head>
 <body data-size="1200x640" data-format="png">
 <div class="slide">
-  <h1>1,551 obtuse corners gained a new feature between 2008 and 2024</h1>
+  <h1>1,551 obtuse-turn throats were modified between 2008 and 2024</h1>
   <div class="cols">
     <div class="card"><svg id="map"></svg></div>
     <div class="side">
       <div>
-        <p class="sec">Feature</p>
+        <p class="sec">Feature type</p>
         <div class="bars" id="bars"></div>
       </div>
       <div>
-        <p class="sec">First flight that shows the feature</p>
+        <p class="sec">Earliest aerial survey showing feature</p>
         <div class="years" id="years"></div>
       </div>
-      <p class="cap">Read from the city's orthoimagery by independent readers; a corner counts when two readings report a new feature.</p>
+      <p class="cap">Identified from NYC biennial orthoimagery via independent review; classified as modified when confirmed by at least two reviewers.</p>
     </div>
   </div>
 </div>
 <script>
-  const D = window.DATA, KIND = { C: ["Curb extension", "--g0"], I: ["Raised island", "--g2"], H: ["Hatching", "--g3"], P: ["Painted area", "--g4"], X: ["Closed leg", "--g6"] };
+  const D = window.DATA, KIND = { C: ["Curb extension", "--g0"], I: ["Raised island", "--g2"], H: ["Hatched markings", "--g3"], P: ["Painted area", "--g4"], X: ["Closed street leg", "--g6"] };
   cityMap(document.getElementById("map"), { view: [-25, -25.5, 50, 50], points: D.corners.map(c => ({ x: c[0], y: c[1], r: 0.24, fill: cssVar(KIND[c[2]] ? KIND[c[2]][1] : "--g0"), opacity: 0.85 })) });
   const bars = document.getElementById("bars"), max = Math.max(...Object.values(D.counts.by_kind));
   for (const k of ["C", "I", "H", "P", "X"]) {

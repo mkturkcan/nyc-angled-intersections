@@ -1,7 +1,6 @@
-/* Design tokens and components shared by the figure slides (tools/figures/render.py) and the project page.
-   Type: Inter (text) and JetBrains Mono (code), both SIL OFL, in docs/assets/fonts.
-   Neutrals follow the GitHub Primer scale so the figures sit on GitHub's light and dark canvases.
-   Group colours: streetnet/configs/classes.json (light); the same hues stepped for the dark canvas. */
+/* Design tokens and layout styles for figure slides rendered by tools/figures/render.py.
+   Typography: Inter (prose) and JetBrains Mono (code), SIL OFL, in docs/assets/fonts.
+   Neutrals follow the GitHub Primer scale for light and dark theme compatibility. */
 
 @font-face {
   font-family: "Inter";
@@ -137,9 +136,10 @@ h1 {
   background: var(--surface-2); color: var(--text); font-variant-numeric: tabular-nums;
 }
 
-/* ---- NYC angled intersections: semantic colours of the figures ----
-   forks and crashes: --g1; reshaped corners by feature: curb extension --g0, raised island --g2, hatching --g3,
-   painted area --g4, closed leg --g6; plan drawings: roadway --road, land --bg, painted island --accent */
+/* ---- NYC angled intersections: semantic figure palette ----
+   Forks and crashes: --g1; modified throats by feature: curb extension --g0, raised island --g2,
+   hatched markings --g3, painted area --g4, closed street leg --g6; plan drawings: roadway --road,
+   land --bg, painted island --accent. */
 :root { --road: #e7ebef; --curb: #8c959f; --island: rgba(9, 105, 218, 0.16); --fast: #eb6834; --built: #e34948; }
 :root[data-theme="dark"] { --road: #1c2128; --curb: #6e7681; --island: rgba(68, 147, 248, 0.22); --fast: #f0883e; --built: #f47067; }
 .plan .land { fill: var(--bg); stroke: var(--curb); stroke-width: 0.22; stroke-linejoin: round; }

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NYC Angled Intersections</title>
-<meta name="description" content="New York City's angled intersections: 1,502 shallow-angle forks with their crashes, 1,551 obtuse corners reshaped between 2008 and 2024, and a painted-island design that squares the turn.">
+<meta name="description" content="Data, documentation, and interactive tools on New York City's angled intersections: 1,502 shallow-angle forks with crash records, 1,551 modified obtuse-turn throats (2008–2024), and a turn normalization design.">
 <meta property="og:title" content="NYC Angled Intersections">
-<meta property="og:description" content="Every fork, every reshaped corner, and a design that squares the turn.">
+<meta property="og:description" content="Citywide inventories of shallow-angle forks, modified obtuse-turn throats, and a geometric turn normalization design for New York City.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -17,19 +17,19 @@
 <body>
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="NYC Angled Intersections, top of the page">
+    <a class="brand" href="#top" aria-label="NYC Angled Intersections, top of page">
       <span class="mark" aria-hidden="true"><i style="background:var(--g0)"></i><i style="background:var(--g1)"></i><i style="background:var(--g2)"></i><i style="background:var(--g5)"></i></span><span style="white-space:nowrap">Angled Intersections</span></a>
     <nav class="links" aria-label="Sections">
-      <a href="#pages">Pages</a><a href="#forks">Forks</a><a href="#inventory">Inventory</a><a href="#design">Design</a><a href="#data">Data</a><a href="#docs">Documentation</a>
+      <a href="#pages">Tools</a><a href="#forks">Forks</a><a href="#inventory">Inventory</a><a href="#design">Design</a><a href="#data">Data</a><a href="#docs">Documentation</a>
     </nav>
     <div class="end">
-      <button class="icon-btn" id="theme" type="button" aria-label="Switch the theme"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.2 2.75h5.6a2.45 2.45 0 0 1 2.45 2.45v5.6z" fill="currentColor"/></svg></button>
-      <a class="icon-btn" href="https://github.com/mkturkcan/nyc-angled-intersections" aria-label="The repository on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button class="icon-btn" id="theme" type="button" aria-label="Toggle color theme"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.2 2.75h5.6a2.45 2.45 0 0 1 2.45 2.45v5.6z" fill="currentColor"/></svg></button>
+      <a class="icon-btn" href="https://github.com/mkturkcan/nyc-angled-intersections" aria-label="GitHub repository"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
       <button class="icon-btn menu-btn" id="menu" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
     </div>
   </div>
   <div class="sheet" id="sheet">
-    <a href="#pages">Pages</a><a href="#forks">Forks</a><a href="#inventory">Inventory</a><a href="#design">Design</a><a href="#data">Data</a><a href="#docs">Documentation</a>
+    <a href="#pages">Tools</a><a href="#forks">Forks</a><a href="#inventory">Inventory</a><a href="#design">Design</a><a href="#data">Data</a><a href="#docs">Documentation</a>
   </div>
 </header>
 
@@ -37,7 +37,7 @@
   <section class="hero">
     <div class="wrap">
       <h1>NYC Angled Intersections</h1>
-      <p class="lede">Where New York City's streets meet at a slant: every fork with its crashes, every obtuse corner the city reshaped, and a painted-island design that squares the turn.</p>
+      <p class="lede">Citywide data and interactive tools on New York City's skewed intersections: 1,502 shallow-angle forks with linked crash records, 1,551 modified obtuse-turn throats identified from aerial imagery, and a painted-island turn normalization design.</p>
       <div class="cta">
         <a class="btn primary" href="https://github.com/mkturkcan/nyc-angled-intersections"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg> GitHub</a>
         <a class="btn" href="../fork_viewer/nyc_angled_intersections_standalone.html">Fork viewer</a>
@@ -45,8 +45,8 @@
         <a class="btn" href="https://huggingface.co/datasets/mehmetkeremturkcan/nyc-angled-intersections">Dataset</a>
       </div>
       <figure class="hero-fig">
-        <div class="photo"><img src="assets/figures/hero_map.jpg" width="2400" height="1000" alt="Map of New York City with one dot per fork, sized by the people killed or injured there, beside three counts: 1,502 forks, 2,869 people killed or injured, 1,551 reshaped corners"></div>
-        <figcaption class="cap">The 1,502 forks, sized by the people killed or injured within 50 m from 2021 to 2025.</figcaption>
+        <div class="photo"><img src="assets/figures/hero_map.jpg" width="2400" height="1000" alt="Map of New York City showing 1,502 shallow-angle forks scaled by total casualties, alongside key counts: 1,502 forks, 2,869 persons killed or injured, and 1,551 modified obtuse-turn throats"></div>
+        <figcaption class="cap">All 1,502 shallow-angle forks in New York City, scaled by total persons killed or injured within 50 m (2021–2025).</figcaption>
       </figure>
     </div>
   </section>
@@ -54,15 +54,15 @@
   <section class="block" id="pages">
     <div class="wrap">
       <div class="sec-h">
-        <h2>Two pages</h2>
-        <p>Both pages open from a clone of the repository in any browser and contact no server.</p>
+        <h2>Interactive tools</h2>
+        <p>Both applications run locally in any modern browser from a clone of the repository with no external server dependencies.</p>
       </div>
       <div class="sec-body">
-        <figure class="fig"><a href="assets/figures/pages.jpg" class="zoom" aria-label="Open the figure at full size"><picture><source srcset="assets/figures/pages-dark.jpg" media="(prefers-color-scheme: dark)" data-dark><img src="assets/figures/pages.jpg" width="2400" height="1320" loading="lazy" alt="The fork viewer, with filters, a map and a ranking of forks, and the aerial gallery, with pairs of aerial photographs of reshaped corners"></picture></a></figure>
+        <figure class="fig"><a href="assets/figures/pages.jpg" class="zoom" aria-label="Open figure at full size"><picture><source srcset="assets/figures/pages-dark.jpg" media="(prefers-color-scheme: dark)" data-dark><img src="assets/figures/pages.jpg" width="2400" height="1320" loading="lazy" alt="Side-by-side preview of the interactive fork viewer and the aerial imagery gallery"></picture></a></figure>
         <div class="facts">
-          <div class="fact"><h3>Fork viewer</h3><p>A single self-contained page of 53 MB. It ranks the forks by the people hurt there and filters them by road user, severity, borough, fork type and distance.</p></div>
-          <div class="fact"><h3>Aerial gallery</h3><p>Each reshaped corner in an early and a late flight. Selecting a picture shows the same place in the ten flights of 2006 to 2024.</p></div>
-          <div class="fact"><h3>Images</h3><p>The gallery loads 345 MB of images from <code>gallery/chips</code> and <code>gallery/strips</code>, which are downloaded from the dataset.</p></div>
+          <div class="fact"><h3>Fork viewer</h3><p>A self-contained 53 MB HTML application that ranks all 1,502 forks by casualties or crashes, with filters for road user group, KABCO severity, borough, fork configuration, and attribution radius.</p></div>
+          <div class="fact"><h3>Aerial gallery</h3><p>Paired 2008 and 2024 orthophotos for each modified throat. Selecting any image opens the 10-survey aerial time series from 2006 to 2024.</p></div>
+          <div class="fact"><h3>Imagery bundle</h3><p>The gallery reads 345 MB of local imagery from <code>gallery/chips</code> and <code>gallery/strips</code>, available via the Hugging Face dataset.</p></div>
         </div>
       </div>
     </div>
@@ -71,15 +71,15 @@
   <section class="block" id="forks">
     <div class="wrap">
       <div class="sec-h">
-        <h2>Forks</h2>
-        <p>A fork is an intersection of three legs in which two branches leave a stem 10° to 50° apart. The city's street centerline file has 1,502.</p>
+        <h2>Shallow-angle forks</h2>
+        <p>A fork is a three-leg intersection where two branches diverge from or merge into a stem at an angle of 10°–50°. Screening the NYC Street Centerline network identifies 1,502 such junctions.</p>
       </div>
       <div class="sec-body">
-        <figure class="fig"><a href="assets/figures/numbers.png" class="zoom" aria-label="Open the figure at full size"><picture><source srcset="assets/figures/numbers-dark.png" media="(prefers-color-scheme: dark)" data-dark><img src="assets/figures/numbers.png" width="2400" height="1256" loading="lazy" alt="Six figures: 1,502 forks, 14,534 obtuse corners read, 1,551 corners reshaped, 28 percent fewer pedestrians struck after left-turn treatments, no change at reshaped obtuse corners, and turning speed from 35 to 20 km/h with the normalized turn"></picture></a></figure>
+        <figure class="fig"><a href="assets/figures/numbers.png" class="zoom" aria-label="Open figure at full size"><picture><source srcset="assets/figures/numbers-dark.png" media="(prefers-color-scheme: dark)" data-dark><img src="assets/figures/numbers.png" width="2400" height="1126" loading="lazy" alt="Summary metrics: 1,502 shallow-angle forks, 14,534 obtuse-turn throats reviewed, 1,551 modified throats, −28% pedestrian left-turn casualties after left-turn treatments, 0% change at modified obtuse corners, and modeled turning speed reduction from 35 to 20 km/h under turn normalization"></picture></a></figure>
         <div class="facts">
-          <div class="fact"><h3>Screen</h3><p>Leg directions are measured along the first 20 m. Each branch continues within 45° of the stem, and intersections with four or more legs are left out.</p></div>
-          <div class="fact"><h3>Crashes</h3><p>Police reports of 2021 to 2025 are assigned to the nearest intersection and counted within 50 m, unless the streets they name point elsewhere.</p></div>
-          <div class="fact"><h3>Ranking</h3><p>252 forks within 50 m of a highway, ramp, bridge or tunnel are shown without a rank. Counts are not divided by traffic volume.</p></div>
+          <div class="fact"><h3>Geometric screening</h3><p>Leg bearings are measured over the first 20 m. Each branch continues within 45° of the stem bearing, and intersections with four or more legs are excluded.</p></div>
+          <div class="fact"><h3>Crash attribution</h3><p>Police collision reports from 2021–2025 are matched to the nearest network node and attributed within 50 m, excluding reports whose street names indicate another junction or limited-access highway.</p></div>
+          <div class="fact"><h3>Ranking scope</h3><p>The 252 forks within 50 m of a highway, ramp, bridge, or tunnel are reported without a rank. Counts represent five-year totals unadjusted for traffic volume.</p></div>
         </div>
       </div>
     </div>
@@ -89,28 +89,28 @@
     <div class="wrap">
       <div class="sec-h">
         <h2>Aerial inventory</h2>
-        <p>All 14,534 throats entered by an obtuse turn were compared between the flights of 2008 and 2024. At 1,551 of them, two readings report a new feature.</p>
+        <p>All 14,534 receiving-leg throats entered by an obtuse turn (≥ 105°) were evaluated across 2008 and 2024 aerial surveys. Independent multi-reviewer consensus confirmed 1,551 modified throats.</p>
       </div>
       <div class="sec-body">
-        <figure class="fig"><a href="assets/figures/inventory.png" class="zoom" aria-label="Open the figure at full size"><picture><source srcset="assets/figures/inventory-dark.png" media="(prefers-color-scheme: dark)" data-dark><img src="assets/figures/inventory.png" width="2400" height="1280" loading="lazy" alt="Map of the 1,551 reshaped corners by feature, with counts by feature (curb extension 643, raised island 408, hatching 406, painted area 72, closed leg 22) and by the first flight that shows the feature"></picture></a></figure>
-        <figure class="fig" style="margin-top:32px"><a href="assets/figures/reading.png" class="zoom" aria-label="Open the figure at full size"><picture><source srcset="assets/figures/reading-dark.png" media="(prefers-color-scheme: dark)" data-dark><img src="assets/figures/reading.png" width="2400" height="936" loading="lazy" alt="Four steps: images of an early and a late flight, readings by independent readers, the decision when two readings report a new feature, and dating from ten flights"></picture></a></figure>
+        <figure class="fig"><a href="assets/figures/inventory.png" class="zoom" aria-label="Open figure at full size"><picture><source srcset="assets/figures/inventory-dark.png" media="(prefers-color-scheme: dark)" data-dark><img src="assets/figures/inventory.png" width="2400" height="1280" loading="lazy" alt="Spatial distribution and summary counts of the 1,551 modified obtuse-turn throats by feature type (643 curb extensions, 408 raised islands, 406 hatched markings, 72 painted areas, 22 closed legs) and earliest aerial survey year"></picture></a></figure>
+        <figure class="fig" style="margin-top:32px"><a href="assets/figures/reading.png" class="zoom" aria-label="Open figure at full size"><picture><source srcset="assets/figures/reading-dark.png" media="(prefers-color-scheme: dark)" data-dark><img src="assets/figures/reading.png" width="2400" height="894" loading="lazy" alt="Four-stage annotation and dating workflow: paired orthoimagery with curb overlays, independent multi-reviewer evaluation, consensus classification, and temporal dating across ten biennial aerial surveys"></picture></a></figure>
         <div class="split" style="margin-top:36px">
           <div class="table-wrap"><table>
-            <thead><tr><th>Feature</th><th>Material</th><th class="n">Throats</th><th class="n">Take roadway from the turn</th></tr></thead>
+            <thead><tr><th>Feature</th><th>Material</th><th class="n">Throats</th><th class="n">Constricts turning path</th></tr></thead>
             <tbody>
-              <tr><td class="cls"><span class="sq" style="background:var(--g0)"></span>Curb extension</td><td>built</td><td class="n">643</td><td class="n">587</td></tr>
-              <tr><td class="cls"><span class="sq" style="background:var(--g2)"></span>Raised island</td><td>built</td><td class="n">408</td><td class="n">213</td></tr>
-              <tr><td class="cls"><span class="sq" style="background:var(--g3)"></span>Hatching</td><td>paint</td><td class="n">406</td><td class="n">113</td></tr>
-              <tr><td class="cls"><span class="sq" style="background:var(--g4)"></span>Painted area</td><td>paint</td><td class="n">72</td><td class="n">54</td></tr>
-              <tr><td class="cls"><span class="sq" style="background:var(--g6)"></span>Street leg closed</td><td>built</td><td class="n">22</td><td class="n">22</td></tr>
-              <tr class="total"><td>All features</td><td></td><td class="n">1,551</td><td class="n">989</td></tr>
+              <tr><td class="cls"><span class="sq" style="background:var(--g0)"></span>Curb extension</td><td>Built</td><td class="n">643</td><td class="n">587</td></tr>
+              <tr><td class="cls"><span class="sq" style="background:var(--g2)"></span>Raised island</td><td>Built</td><td class="n">408</td><td class="n">213</td></tr>
+              <tr><td class="cls"><span class="sq" style="background:var(--g3)"></span>Hatched markings</td><td>Paint</td><td class="n">406</td><td class="n">113</td></tr>
+              <tr><td class="cls"><span class="sq" style="background:var(--g4)"></span>Painted area</td><td>Paint</td><td class="n">72</td><td class="n">54</td></tr>
+              <tr><td class="cls"><span class="sq" style="background:var(--g6)"></span>Closed street leg</td><td>Built</td><td class="n">22</td><td class="n">22</td></tr>
+              <tr class="total"><td>Total</td><td></td><td class="n">1,551</td><td class="n">989</td></tr>
             </tbody></table></div>
           <dl class="kv">
-            <dt>Read twice</dt><dd>2,628 throats, 644 of them a third time</dd>
-            <dt>Agreement</dt><dd>72% of first-reader positives confirmed; kappa 0.52</dd>
-            <dt>Misses</dt><dd>11 of 300 negatives read again were reshaped (3.7%)</dd>
-            <dt>Records</dt><dd>571 reshaped throats appear in no project record</dd>
-            <dt>Details</dt><dd><a href="method.html#aerial-inventory">How the photographs were read</a></dd>
+            <dt>Dual review</dt><dd>2,628 throats reviewed twice; 644 adjudicated by a third reviewer</dd>
+            <dt>Inter-rater reliability</dt><dd>72% second-reviewer confirmation rate; Cohen's κ = 0.52</dd>
+            <dt>False-negative audit</dt><dd>11 of 300 re-evaluated negatives were modified (3.7%)</dd>
+            <dt>Unrecorded projects</dt><dd>571 modified throats (37%) are absent from city project records</dd>
+            <dt>Protocol</dt><dd><a href="method.html#aerial-inventory">Aerial annotation and dating methodology</a></dd>
           </dl>
         </div>
       </div>
@@ -121,14 +121,14 @@
     <div class="wrap">
       <div class="sec-h">
         <h2>Turn normalization</h2>
-        <p>Two straight-edged painted islands make a passenger car drive an obtuse turn as a turn near 90°. The plans are drawn to scale from the design computed for each street configuration.</p>
+        <p>Two straight-edged painted islands guide passenger vehicles to execute an obtuse turn at an effective angle near 90°. Each plan is drawn to scale from numerical optimization over the street geometry.</p>
       </div>
       <div class="sec-body">
-        <figure class="fig"><a href="assets/figures/geometry.png" class="zoom" aria-label="Open the figure at full size"><picture><source srcset="assets/figures/geometry-dark.png" media="(prefers-color-scheme: dark)" data-dark><img src="assets/figures/geometry.png" width="2400" height="1270" loading="lazy" alt="Three plans to scale: a left turn at 135 degrees as built with a fastest path of 45.5 m radius and 35 km/h; the same turn with two painted islands, 10.0 m and 20 km/h; and the design between two-way streets with a hardened centerline, 12.6 m and 22 km/h"></picture></a></figure>
+        <figure class="fig"><a href="assets/figures/geometry.png" class="zoom" aria-label="Open figure at full size"><picture><source srcset="assets/figures/geometry-dark.png" media="(prefers-color-scheme: dark)" data-dark><img src="assets/figures/geometry.png" width="2400" height="1270" loading="lazy" alt="To-scale plan drawings of a 135-degree left turn: existing configuration (45.5 m fastest-path radius, 35 km/h), normalized one-way design with two painted islands (10.0 m radius, 20 km/h), and normalized two-way design with a hardened centerline (12.6 m radius, 22 km/h)"></picture></a></figure>
         <div class="facts">
-          <div class="fact"><h3>Design vehicle</h3><p>The AASHTO passenger car at its minimum turning radius of 6.40 m. The islands follow its swept path with straight edges and one entry curve of 3.95 m radius.</p></div>
-          <div class="fact"><h3>Fastest path</h3><p>The largest radius a driver can hold through the throat while staying 1.5 m from curbs, islands and centerlines, after NCHRP Report 672. Speed follows V = 8.618 R<sup>0.3673</sup> km/h.</p></div>
-          <div class="fact"><h3>Predicted effect</h3><p>Pedestrian casualties scale with turning speed to the power 0.954 (0.61 to 1.30), estimated from the city's left-turn treatments: 41% fewer at the example turn (29 to 52).</p></div>
+          <div class="fact"><h3>Design vehicle</h3><p>AASHTO passenger car (P) at its 6.40 m minimum centerline turning radius. Painted islands follow its swept path using straight edges and a 3.95 m entry curve.</p></div>
+          <div class="fact"><h3>Fastest path</h3><p>Maximum-radius trajectory maintaining 1.5 m clearance from curbs, islands, and centerlines (NCHRP Report 672), with turning speed V = 8.618 R<sup>0.3673</sup> km/h.</p></div>
+          <div class="fact"><h3>Modeled effect</h3><p>Pedestrian casualties scale with turning speed at elasticity 0.954 (95% CI: 0.61–1.30), implying a 41% reduction (95% CI: 29%–52%) at the median 135° left turn.</p></div>
         </div>
       </div>
     </div>
@@ -137,19 +137,20 @@
   <section class="block" id="data">
     <div class="wrap">
       <div class="sec-h">
-        <h2>Data</h2>
-        <p>The tables are in the repository. The images of the gallery and the reading table of all 14,534 throats are in the dataset.</p>
+        <h2>Data access</h2>
+        <p>Summary tables and interactive scripts are stored in this repository. Gallery orthoimagery tiles and the complete 14,534-throat review table are hosted on Hugging Face.</p>
       </div>
       <div class="sec-body steps">
-        <div class="step"><h3><span class="step-n">1</span>Clone</h3>
+        <div class="step"><h3><span class="step-n">1</span>Clone the repository</h3>
 <pre><code>git clone https://github.com/mkturkcan/nyc-angled-intersections.git &amp;&amp; cd nyc-angled-intersections</code></pre></div>
-        <div class="step"><h3><span class="step-n">2</span>Download the images of the gallery</h3>
+        <div class="step"><h3><span class="step-n">2</span>Download gallery imagery and full review table</h3>
 <pre><code>hf download mehmetkeremturkcan/nyc-angled-intersections --repo-type dataset \
    --include "gallery/chips/*" "gallery/strips/*" "gallery/throats.csv" --local-dir .</code></pre></div>
-        <div class="step"><h3><span class="step-n">3</span>Open the pages</h3>
-<pre><code>python -m http.server 8000     <span class="c"># then open localhost:8000/docs/</span></code></pre></div>
-        <div class="step"><h3><span class="step-n">4</span>Read the tables</h3>
+        <div class="step"><h3><span class="step-n">3</span>Serve locally</h3>
+<pre><code>python -m http.server 8000     <span class="c"># open http://localhost:8000/docs/</span></code></pre></div>
+        <div class="step"><h3><span class="step-n">4</span>Load tables in Python</h3>
 <pre><code>import pandas as pd
+
 forks = pd.read_csv("data/candidates.csv")
 throats = pd.read_csv("gallery/treated_throats.csv")
 built = throats[(throats["material"] == "built") &amp; (throats["takes_turn"] == "Y")]</code></pre></div>
@@ -161,8 +162,8 @@ built = throats[(throats["material"] == "built") &amp; (throats["takes_turn"] ==
     <div class="wrap">
       <div class="sec-h"><h2>Documentation</h2></div>
       <div class="sec-body cards">
-        <a class="card-link" href="method.html"><h3>Method</h3><p>The fork screen, the attribution of crashes, the reading of the aerial photographs and the constants of the design.</p><span class="go">Read the method</span></a>
-        <a class="card-link" href="data.html"><h3>Data</h3><p>Every file and the meaning of every column, with the counts that the tables should reproduce.</p><span class="go">Read the formats</span></a>
+        <a class="card-link" href="method.html"><h3>Methodology</h3><p>Fork screening criteria, crash attribution rules, aerial annotation protocol, and turn normalization design parameters.</p><span class="go">Read methodology</span></a>
+        <a class="card-link" href="data.html"><h3>Data dictionary</h3><p>File inventory, column definitions, and reference summary counts for all released tables.</p><span class="go">Read data dictionary</span></a>
       </div>
     </div>
   </section>
@@ -187,15 +188,15 @@ built = throats[(throats["material"] == "built") &amp; (throats["takes_turn"] ==
       </div>
       <div>
         <div class="sec-h"><h2>Acknowledgments</h2></div>
-        <p style="margin-top:24px">This research is supported by the ERC for Smart Streetscapes, funded through NSF award EEC-2133516.</p>
+        <p style="margin-top:24px">This research is supported by the Engineering Research Center for Smart Streetscapes (CS3), funded by the National Science Foundation under award EEC-2133516.</p>
       </div>
       <div>
         <div class="sec-h"><h2>License</h2></div>
         <dl class="kv" style="margin-top:24px">
           <dt>Code</dt><dd>GNU Affero General Public License v3.0 or later</dd>
-          <dt>Tables and pages</dt><dd>CC BY-NC 4.0</dd>
-          <dt>Source data</dt><dd>NYC Open Data and NYC DOT</dd>
-          <dt>Imagery</dt><dd>New York State and New York City orthoimagery, under the terms of its publishers</dd>
+          <dt>Tables and documentation</dt><dd>CC BY-NC 4.0</dd>
+          <dt>Public source data</dt><dd>NYC Open Data and NYC DOT</dd>
+          <dt>Aerial imagery</dt><dd>New York State and New York City orthoimagery, subject to publishers' terms</dd>
           <dt>Fonts</dt><dd>Inter and JetBrains Mono, SIL Open Font License</dd>
         </dl>
       </div>
@@ -205,8 +206,8 @@ built = throats[(throats["material"] == "built") &amp; (throats["takes_turn"] ==
 
 <footer>
   <div class="wrap">
-    <span>NYC Angled Intersections. Streets, crashes and base map: NYC Open Data.</span>
-    <span><a href="https://github.com/mkturkcan/nyc-angled-intersections">GitHub</a> &emsp; <a href="https://huggingface.co/datasets/mehmetkeremturkcan/nyc-angled-intersections">Dataset</a> &emsp; <a href="method.html">Method</a></span>
+    <span>NYC Angled Intersections. Street geometry, crash records, and planimetric data: NYC Open Data.</span>
+    <span><a href="https://github.com/mkturkcan/nyc-angled-intersections">GitHub</a> &emsp; <a href="https://huggingface.co/datasets/mehmetkeremturkcan/nyc-angled-intersections">Dataset</a> &emsp; <a href="method.html">Methodology</a></span>
   </div>
 </footer>
 </body>

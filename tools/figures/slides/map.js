@@ -1,4 +1,4 @@
-// Draws the borough outlines and a set of points of window.DATA into an <svg>. Frame: kilometres, y down.
+// Render NYC borough boundaries and point overlays from window.DATA into an <svg> (units: kilometers, y-axis downward).
 function cityMap(svg, opts) {
   const NS = "http://www.w3.org/2000/svg", D = window.DATA;
   svg.setAttribute("viewBox", (opts.view || [-25, -25.5, 50, 50]).join(" "));
