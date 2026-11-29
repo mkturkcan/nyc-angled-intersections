@@ -102,13 +102,14 @@ The turn normalization design installs two painted islands—one at each corner 
 
 ### Island geometry
 
-Each island consists of straight boundary segments and a single entry arc so that the layout can be marked in the field using tape measurements from the curb corner.
+Each island consists of at most two or three straight traffic-facing lines joined by circular corner fillets (radius ≥ 1.5 m) and terminating flush against the existing curbs, so that the layout can be painted cleanly in the field from tape measurements. Between two-way streets, a single straight hardened centerline bar crosses the crosswalk and transitions smoothly into painted double-yellow markings.
 
 | Geometric element | Dimension |
 |---|---:|
-| Entry curve radius at obtuse corner | 3.95 m |
-| Offset along entering path (from design vehicle swept path) | 2.45 m |
-| Offset along departing path (from design vehicle swept path) | 1.82 m |
+| Straight traffic-facing lines per island | 2 or 3 (max) |
+| Minimum circular corner fillet radius | 1.5 m (widened on obtuse corner as needed for body clearance) |
+| Offset along entering path (from intermediate alignment) | 2.45 m |
+| Offset along departing path (from intermediate alignment) | 1.82 m |
 | Clear throat width on tangent | 3.00 m |
 | Clear throat width on curve | 4.27 m |
 
@@ -123,9 +124,9 @@ Expected changes in pedestrian casualties are modeled from the relative speed ch
 | Configuration | Target angle *N* | Fastest-path radius | Turning speed | Crossing distance | Predicted change (95% CI) |
 |---|---:|---:|---:|---:|---:|
 | 135° left turn, 30 ft one-way streets (existing) | — | 45.5 m | 35.0 km/h | 12.9 m | — |
-| 135° left turn, 30 ft one-way streets (normalized) | 96° | 10.0 m | 20.0 km/h | 4.3 m | −41% (−52% to −29%) |
+| 135° left turn, 30 ft one-way streets (normalized) | 94° | 9.5 m | 19.7 km/h | 4.3 m | −42% (−53% to −30%) |
 | 135° left turn, 30 ft two-way streets (existing) | — | 67.5 m | 40.2 km/h | 12.9 m | — |
-| 135° left turn, 30 ft two-way streets (normalized) | 98° | 12.6 m | 21.9 km/h | 8.9 m | −44% (−55% to −31%) |
+| 135° left turn, 30 ft two-way streets (normalized) | 93° | 15.3 m | 23.4 km/h | 9.3 m | −40% (−50% to −28%) |
 
 ## Data sources
 
