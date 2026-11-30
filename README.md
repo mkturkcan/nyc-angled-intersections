@@ -1,13 +1,15 @@
 <img src="docs/assets/figures/hero.jpg" alt="NYC Angled Intersections: map of New York City showing 1,502 shallow-angle forks scaled by total casualties (killed or injured) from 2021 to 2025" width="100%">
 
-Datasets, documentation, and interactive viewers accompanying two empirical studies on intersection geometry and road safety in New York City. The repository provides: (1) a citywide inventory of 1,502 shallow-angle street forks linked to police-reported collisions (2021–2025); (2) an aerial-imagery inventory of 1,551 obtuse-turn throats modified between 2008 and 2024; and (3) geometric specifications for a painted-island turn normalization design.
+Datasets, documentation, and interactive viewers accompanying two empirical studies on intersection geometry and road safety in New York City: [*Squaring the Turn: Effect and Design of Turn Normalization at New York City Intersections*](https://zenodo.org/records/24664830) and [*Slightly Angled: What Makes New York City's Intersections Dangerous*](https://zenodo.org/records/24665068). The repository provides: (1) a citywide inventory of 1,502 shallow-angle street forks linked to police-reported collisions (2021–2025); (2) an aerial-imagery inventory of 1,551 obtuse-turn throats modified between 2008 and 2024; and (3) geometric specifications for a painted-island turn normalization design.
 
 [![Tests](https://github.com/mkturkcan/nyc-angled-intersections/actions/workflows/ci.yml/badge.svg)](https://github.com/mkturkcan/nyc-angled-intersections/actions/workflows/ci.yml)
+[![Squaring the Turn DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24664830.svg)](https://doi.org/10.5281/zenodo.24664830)
+[![Slightly Angled DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24665068.svg)](https://doi.org/10.5281/zenodo.24665068)
 [![Dataset](https://img.shields.io/badge/Hugging%20Face-nyc--angled--intersections-FFD21E)](https://huggingface.co/datasets/mehmetkeremturkcan/nyc-angled-intersections)
 [![License](https://img.shields.io/badge/code-AGPL--3.0--or--later-2a78d6)](LICENSE)
 [![Data license](https://img.shields.io/badge/data-CC%20BY--NC%204.0-2a78d6)](#license)
 
-**[Project page](docs/index.html)** &emsp; **[Methodology](docs/method.md)** &emsp; **[Data dictionary](docs/data.md)** &emsp;
+**[Squaring the Turn (Preprint)](https://zenodo.org/records/24664830)** &emsp; **[Slightly Angled (Preprint)](https://zenodo.org/records/24665068)** &emsp; **[Project page](docs/index.html)** &emsp; **[Methodology](docs/method.md)** &emsp; **[Data dictionary](docs/data.md)** &emsp;
 **[Hugging Face dataset](https://huggingface.co/datasets/mehmetkeremturkcan/nyc-angled-intersections)** &emsp; **[Citation](#citation)**
 
 ## Setup and usage
@@ -133,16 +135,25 @@ This research is supported by the Engineering Research Center for Smart Streetsc
 
 ## Citation
 
+- **Squaring the Turn:** https://zenodo.org/records/24664830 (DOI: `10.5281/zenodo.24664830`)
+- **Slightly Angled:** https://zenodo.org/records/24665068 (DOI: `10.5281/zenodo.24665068`)
+
 ```bibtex
 @misc{turkcan2026squaring,
-  author = {Turkcan, Mehmet Kerem},
-  title  = {Squaring the Turn: Effect and Design of Turn Normalization at {New York City} Intersections},
-  year   = {2026}
+  author    = {Turkcan, Mehmet Kerem},
+  title     = {Squaring the Turn: Effect and Design of Turn Normalization at {New York City} Intersections},
+  publisher = {Zenodo},
+  year      = {2026},
+  doi       = {10.5281/zenodo.24664830},
+  url       = {https://zenodo.org/records/24664830}
 }
 
 @misc{turkcan2026angled,
-  author = {Turkcan, Mehmet Kerem},
-  title  = {Slightly Angled: What Makes {New York City}'s Intersections Dangerous},
-  year   = {2026}
+  author    = {Turkcan, Mehmet Kerem},
+  title     = {Slightly Angled: What Makes {New York City}'s Intersections Dangerous},
+  publisher = {Zenodo},
+  year      = {2026},
+  doi       = {10.5281/zenodo.24665068},
+  url       = {https://zenodo.org/records/24665068}
 }
 ```

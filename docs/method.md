@@ -1,6 +1,6 @@
 # Methodology
 
-This document specifies the data construction, annotation protocol, and geometric optimization parameters for the released tables and figures. Statistical models and estimation details are given in the accompanying papers.
+This document specifies the data construction, annotation protocol, and geometric optimization parameters for the released tables and figures. Statistical models and estimation details are given in the accompanying preprints, [*Squaring the Turn*](https://zenodo.org/records/24664830) (DOI: `10.5281/zenodo.24664830`) and [*Slightly Angled*](https://zenodo.org/records/24665068) (DOI: `10.5281/zenodo.24665068`).
 
 ## Terminology
 

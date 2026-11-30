@@ -2,23 +2,38 @@ cff-version: 1.2.0
 message: "If you use these data or tools, please cite the accompanying papers below."
 title: "NYC Angled Intersections"
 type: dataset
+version: "1.0.0"
 authors:
   - family-names: Turkcan
     given-names: Mehmet Kerem
-date-released: 2026-11-25
+    affiliation: Columbia University
+    orcid: "https://orcid.org/0000-0001-9273-7293"
+date-released: 2026-11-29
 url: "https://github.com/mkturkcan/nyc-angled-intersections"
 license: AGPL-3.0-or-later
 preferred-citation:
-  type: unpublished
+  type: generic
   title: "Squaring the Turn: Effect and Design of Turn Normalization at New York City Intersections"
   authors:
     - family-names: Turkcan
       given-names: Mehmet Kerem
+      affiliation: Columbia University
+      orcid: "https://orcid.org/0000-0001-9273-7293"
+  publisher:
+    name: Zenodo
   year: 2026
+  doi: "10.5281/zenodo.24664830"
+  url: "https://zenodo.org/records/24664830"
 references:
-  - type: unpublished
+  - type: generic
     title: "Slightly Angled: What Makes New York City's Intersections Dangerous"
     authors:
       - family-names: Turkcan
         given-names: Mehmet Kerem
+        affiliation: Columbia University
+        orcid: "https://orcid.org/0000-0001-9273-7293"
+    publisher:
+      name: Zenodo
     year: 2026
+    doi: "10.5281/zenodo.24665068"
+    url: "https://zenodo.org/records/24665068"
